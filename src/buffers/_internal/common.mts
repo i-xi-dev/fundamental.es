@@ -1,6 +1,7 @@
 import type { _safeint } from "../../numerics/_/_type_alias/_def/_defs.mts";
 import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
 import { _isArrayBuffer } from "../../_/_type/_array_buffer.mts";
+import { _isNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";
 import { _isSharedArrayBuffer } from "../../_/_type/_shared_array_buffer.mts";
 import { Type } from "../../type/mod.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
@@ -16,7 +17,7 @@ export type _Comparable =
 export function _comparableToBytes(
   input: _Comparable,
 ): TypeAlias.Bytes | Array<_uint8> | null {
-  if (Type.isNonSharedUint8Array(input) === true) {
+  if (_isNonSharedUint8Array(input) === true) {
     return input;
   } else if (_isArrayBuffer(input) === true) {
     return new Uint8Array(input);

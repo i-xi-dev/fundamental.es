@@ -12,7 +12,7 @@ import { _assertString } from "../../_/_type/_string.mts";
 import { _assertWellFormedString } from "../_/_type_ext/_well_formed_string.mts";
 import { _TextualException } from "../_internal/error/mod.mts";
 import { _Utf8 } from "../../_internal/_utf8/mod.mts";
-import { _utf8Encode } from "../_utf_8/_func.mts";
+import { _utf8Decode, _utf8Encode } from "../_utf_8/_func.mts";
 
 export {
   _assertNonEmptyString as assertNonEmpty,
@@ -40,14 +40,15 @@ export function fromBytes(
   bytes: TypeAlias.Bytes,
   options?: FromBytesOptions,
 ): string {
-  //TODO assert bytes
-  return _Utf8.decode(bytes, options?.allowMalformed !== true, false);
+  return _utf8Decode(bytes, {
+    fallback: (options?.allowMalformed !== true) ? "exception" : undefined,
+  });
 }
 
 //TODO fromBytesAsyncIterable
 
 export function toBytes(text: string, options?: Options): TypeAlias.Bytes {
-  return _utf8Encode(text, options?.allowMalformed !== true);
+  return _utf8Encode(text, options);
 }
 
 //TODO from/toBase64

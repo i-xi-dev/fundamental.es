@@ -15,7 +15,7 @@ export function decode(
   littleEndian?: boolean,
   options?: DecoderOptions,
 ): string {
-  Type.assertNonSharedUint8Array(bytes, "Input");
+  _assertNonSharedUint8Array(bytes, "Input");
 
   if (littleEndian === true) {
     return _staticDecodeLe(bytes, options);

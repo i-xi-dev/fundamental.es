@@ -5,6 +5,7 @@ import type {
 } from "../../_/_type_alias/_def/_defs.mts";
 import type { _uint8 } from "../../_/_type/_def/_uint8.mts";
 import { _assertBigInteger } from "../../../_/_type/_bigint.mts";
+import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import {
   _assertSafeInteger,
   _isSafeInteger,
@@ -85,7 +86,7 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
   }
 
   fromBytes(bytes: TypeAlias.Bytes, byteOrder?: ByteOrder): T {
-    Type.assertNonSharedUint8Array(bytes, "Input");
+    _assertNonSharedUint8Array(bytes, "Input");
     if (bytes.length !== this.#byteLength) {
       throw RangeException.lengthUnexpected("input", this.#byteLength);
     }

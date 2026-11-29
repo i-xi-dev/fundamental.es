@@ -1,6 +1,7 @@
 import type { _char8 } from "../../../textuals/_/_type/_def/_char8.mts";
 import type { _uint8 } from "../../../numerics/_/_type/_def/_uint8.mts";
 import type { TypeAlias } from "../../../_internal/type_alias/mod.mts";
+import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import { _assertString } from "../../../_/_type/_string.mts";
 import {
   _byteToChar8,
@@ -10,7 +11,6 @@ import { _Error } from "../../../_common/mod.mts";
 import { _isUint8 } from "../../../numerics/_/_type/_uint8.mts";
 import { Byte } from "../../byte/mod.mts";
 import { Text } from "../../../textuals/mod.mts";
-import { Type } from "../../../type/mod.mts";
 import { Uint8 } from "../../../numerics/int_x/uint/mod.mts";
 import _Char from "../../../textuals/_char/_enum.mts";
 import _CodePoint from "../../../textuals/_code_point/_enum.mts";
@@ -111,7 +111,7 @@ export function _encode(
   bytes: TypeAlias.Bytes,
   options: Required<_PercentOptions>,
 ): string {
-  Type.assertNonSharedUint8Array(bytes, "Input");
+  _assertNonSharedUint8Array(bytes, "Input");
 
   return Array.from(bytes, (byte) => {
     if ((byte === _CodePoint.SPACE) && (options.spaceAsPlus === true)) {

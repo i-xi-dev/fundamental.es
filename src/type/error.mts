@@ -7,7 +7,3 @@ export function mustBeBigUintN(
 ): TypeError {
   return _mustBe(`a ${bits}-bit unsigned integer of type \`bigint\``, target);
 }
-
-export function mustBeNonSharedUint8Array(target: string): TypeError {
-  return _mustBe("an `Uint8Array` that references an `ArrayBuffer`", target);
-}

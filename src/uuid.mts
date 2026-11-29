@@ -6,11 +6,11 @@ import type { _uint4 } from "./numerics/_/_type/_def/_uint4.mts";
 import type { TypeAlias } from "./_internal/type_alias/mod.mts";
 import { _bytesEquals } from "./buffers/_internal/common.mts";
 import { _isBigInteger } from "./_/_type/_bigint.mts";
+import { _isNonSharedUint8Array } from "./_/_type/_non_shared_uint8_array.mts";
 import { _isString } from "./_/_type/_string.mts";
 import { _mustBe } from "./_/_.mts";
 import { BigUint128, Uint8 } from "./numerics/mod.mts";
 import { Text } from "./textuals/mod.mts";
-import { Type } from "./type/mod.mts";
 
 export type _ToStringOptions = {
   asUrn?: boolean;
@@ -97,7 +97,7 @@ class _Uuid implements Uuid {
   equals(other: Uuid | TypeAlias.Bytes | string): boolean {
     if (other instanceof _Uuid) {
       return _bytesEquals(this.#bytes, other.#bytes);
-    } else if (Type.isNonSharedUint8Array(other) === true) {
+    } else if (_isNonSharedUint8Array(other) === true) {
       return _bytesEquals(this.#bytes, other);
     } else if (_isUuidString(other) === true) {
       return _bytesEquals(this.#bytes, _fromString(other).toBytes());
@@ -189,7 +189,7 @@ function _isUuidBigInt(test: unknown): test is _biguint128 {
 }
 
 function _isUuidBytes(test: unknown): test is TypeAlias.Bytes {
-  return Type.isNonSharedUint8Array(test) && (test.byteLength === _BYTES_SIZE);
+  return _isNonSharedUint8Array(test) && (test.byteLength === _BYTES_SIZE);
 }
 
 export namespace Uuid {

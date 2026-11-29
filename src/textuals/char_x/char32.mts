@@ -1,6 +1,7 @@
 import type { _char32, _codepoint } from "../_/_type_alias/_def/_defs.mts";
 import type { _uint16 } from "../../numerics/_/_type_alias/_def/_defs.mts";
 import { _assertChar32, _isChar32 } from "../_/_type_alias/_char32.mts";
+import { _assertNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";
 import {
   _assertNonSurrogateCodePoint,
   _isNonSurrogateCodePoint,
@@ -10,7 +11,6 @@ import { _TextualException } from "../_internal/error/mod.mts";
 import { _Utf8 } from "../../_internal/_utf8/mod.mts";
 import { _utf8Encode } from "../_utf_8/_func.mts";
 import { RangeException } from "../../_internal/range_error/mod.mts";
-import { Type } from "../../type/mod.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 
 // 孤立サロゲートを許容しない
@@ -26,7 +26,7 @@ export function toCodePoint(char: _char32): _codepoint {
 }
 
 export function fromBytes(bytes: TypeAlias.Bytes): _char32 {
-  Type.assertNonSharedUint8Array(bytes, "Input");
+  _assertNonSharedUint8Array(bytes, "Input");
   if ((bytes.byteLength > 0) && (bytes.byteLength <= 4)) {
     let t: string;
     try {
@@ -51,7 +51,7 @@ export function fromBytes(bytes: TypeAlias.Bytes): _char32 {
 // byteLengthは1～4になる
 export function toBytes(char: _char32): TypeAlias.Bytes {
   _assertChar32(char, "Input");
-  return _utf8Encode(char, false); // 孤立サロゲートは_assertChar32で弾いているので第2引数はfalseで良い
+  return _utf8Encode(char, { allowMalformed: true }); // 孤立サロゲートは_assertChar32で弾いているのでallowMalformedはtrueで良い
 }
 
 //XXX fromUint16s(...charCodes) の方が良いか？

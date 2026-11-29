@@ -1,5 +1,6 @@
 import type { _finite } from "../../numerics/_/_type_alias/_def/_defs.mts";
 import type { TypeAlias } from "../../_internal/type_alias/mod.mts";
+import { _assertNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";
 import { _assertString } from "../../_/_type/_string.mts";
 import { _Hsl, Hsl as _HslType } from "./hsl.mts";
 import { _Hwb, Hwb as _HwbType } from "./hwb.mts";
@@ -9,7 +10,6 @@ import { _RgbColor } from "../_rgb_color.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _SRgbRgb } from "./_rgb.mts";
 import { Text } from "../../textuals/mod.mts";
-import { Type } from "../../type/mod.mts";
 
 const _hexRegex = /^#?[0-9a-f]{6}$/i;
 
@@ -77,7 +77,7 @@ export class SRgbColor extends _RgbColor {
   }
 
   static fromBytes(bytes: TypeAlias.Bytes): SRgbColor {
-    Type.assertNonSharedUint8Array(bytes, "Input");
+    _assertNonSharedUint8Array(bytes, "Input");
     if (bytes.byteLength !== 3) {
       throw _mustBe(
         // "an `Uint8Array` with a length of 3 or greater",

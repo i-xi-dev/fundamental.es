@@ -9,14 +9,14 @@ import { _TextualException } from "../_internal/error/mod.mts";
 
 // 必要ないでしょ
 // export function fromBytes(bytes: TypeAlias.Bytes): _char16 {
-//   Type.assertNonSharedUint8Array(bytes, "Input");
+//   _assertNonSharedUint8Array(bytes, "Input");
 //   if (bytes.byteLength < 1) {
 //     throw 長さ1以上
 //   } else if  (bytes.byteLength > 3) {
 //     throw 長さ3以下（長さ4はU+10000以上。Char16範囲外）
 //   }
 //
-//   return _Utf8.decode(bytes, false, true); 不正シーケンスでU+FFFDになる場合エラーにする
+//   return _utf8Decode(bytes, { fallback: _Fallback.REPLACEMENT, noRemoveBom: true }); 不正シーケンスでU+FFFDになる場合エラーにする
 // }
 
 // 必要ないでしょ
@@ -26,7 +26,7 @@ import { _TextualException } from "../_internal/error/mod.mts";
 //   if (char.isWellFormed() !== true) {
 //     throw _TextualException.mustBeWellFormedString("Input");
 //   }
-//   return _utf8Encode(char, false);
+//   return _utf8Encode(char, { allowMalformed: true });
 // }
 
 export function fromUint16(charCode: _uint16): _char16 {

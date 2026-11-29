@@ -8,6 +8,7 @@ import type {
 import type { _uint6 } from "../../_/_type/_def/_uint6.mts";
 import type { _uint7 } from "../../_/_type/_def/_uint7.mts";
 import type { _uint8 } from "../../_/_type/_def/_uint8.mts";
+import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import {
   _assertSafeInteger,
   _isSafeInteger,
@@ -21,7 +22,6 @@ import { ByteOrder } from "../../../buffers/byte_order.mts";
 import { type ClosedRange, SafeIntegerClosedRange } from "../../range/mod.mts";
 import { Io } from "../../../_internal/io/mod.mts";
 import { RangeException } from "../../../_internal/range_error/mod.mts";
-import { Type } from "../../../type/mod.mts";
 import { TypeAlias } from "../../../_internal/type_alias/mod.mts";
 
 export interface Uint<T extends _safeint> {
@@ -97,7 +97,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   }
 
   fromBytes(bytes: TypeAlias.Bytes, byteOrder?: ByteOrder): T {
-    Type.assertNonSharedUint8Array(bytes, "Input");
+    _assertNonSharedUint8Array(bytes, "Input");
     if (bytes.length !== this.#byteLength) {
       throw RangeException.lengthUnexpected("input", this.#byteLength);
     }

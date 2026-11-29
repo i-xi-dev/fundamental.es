@@ -13,7 +13,7 @@ export { Utf32BeEncoderStream as EncoderStream } from "./encoder_stream.mts";
 //   bytes: TypeAlias.Bytes,
 //   options?: DecoderOptions,
 // ): string {
-//   Type.assertNonSharedUint8Array(bytes, "Input");
+//   _assertNonSharedUint8Array(bytes, "Input");
 
 //   return _staticDecode(bytes, options);
 // }

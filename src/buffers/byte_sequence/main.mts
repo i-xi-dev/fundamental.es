@@ -3,6 +3,7 @@ import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
 import { _assertArrayBuffer } from "../../_/_type/_array_buffer.mts";
 import { _assertAsyncIterable } from "../../_/_type/_async_iterable.mts";
 import { _assertIterable } from "../../_/_type/_iterable.mts";
+import { _assertNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";
 import {
   _assertSafeInteger,
   _isSafeInteger,
@@ -30,7 +31,6 @@ import { EncoderOptions as TextEncoderOptions } from "../../textuals/text_encodi
 import { Percent } from "../bytes_encoding/percent/mod.mts";
 import { RangeException } from "../../_internal/range_error/mod.mts";
 import { SafeInteger } from "../../numerics/safe_int/mod.mts";
-import { Type } from "../../type/mod.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { Uint, Uint16, Uint32, Uint8 } from "../../numerics/int_x/uint/mod.mts";
 
@@ -779,7 +779,7 @@ export namespace ByteSequence {
     src: TypeAlias.Bytes,
     options?: _FromOptions,
   ): ByteSequence {
-    Type.assertNonSharedUint8Array(src, "Input");
+    _assertNonSharedUint8Array(src, "Input");
     return fromArrayBuffer(src.buffer, options);
   }
 
@@ -843,7 +843,9 @@ export namespace ByteSequence {
   ): ByteSequence {
     _assertString(text, "Input");
 
-    const bytes = _utf8Encode(text, options?.fatal === true);
+    const bytes = _utf8Encode(text, {
+      allowMalformed: options?.fatal !== true,
+    });
     return fromBytes(bytes, options);
   }
 

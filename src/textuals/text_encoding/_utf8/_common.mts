@@ -17,5 +17,5 @@ export function _staticEncode(
   text: string,
   options?: EncoderOptions,
 ): TypeAlias.Bytes {
-  return _utf8Encode(text, options?.fatal === true);
+  return _utf8Encode(text, { allowMalformed: options?.fatal !== true });
 }

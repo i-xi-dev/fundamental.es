@@ -1,9 +1,9 @@
 import type { TypeAlias } from "../../../../_internal/type_alias/mod.mts";
+import { _assertNonSharedUint8Array } from "../../../../_/_type/_non_shared_uint8_array.mts";
 import { _assertString } from "../../../../_/_type/_string.mts";
 import { _staticDecode, _staticEncode } from "./_common.mts";
 import { DecoderOptions } from "../../decoder_options.mts";
 import { EncoderOptions } from "../../encoder_options.mts";
-import { Type } from "../../../../type/mod.mts";
 
 export { Utf16LeDecoder as Decoder } from "./decoder.mts";
 export { Utf16LeEncoder as Encoder } from "./encoder.mts";
@@ -14,7 +14,7 @@ export function decode(
   bytes: TypeAlias.Bytes,
   options?: DecoderOptions,
 ): string {
-  Type.assertNonSharedUint8Array(bytes, "Input");
+  _assertNonSharedUint8Array(bytes, "Input");
 
   return _staticDecode(bytes, options);
 }
