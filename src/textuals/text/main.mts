@@ -11,7 +11,6 @@ import type { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { _assertString } from "../../_/_type/_string.mts";
 import { _assertWellFormedString } from "../_/_type_ext/_well_formed_string.mts";
 import { _TextualException } from "../_internal/error/mod.mts";
-import { _Utf8 } from "../../_internal/_utf8/mod.mts";
 import { _utf8Decode, _utf8Encode } from "../_utf_8/_func.mts";
 
 export {

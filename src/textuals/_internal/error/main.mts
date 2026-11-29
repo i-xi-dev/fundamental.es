@@ -1,6 +1,5 @@
 //削除
 
-import { _encodingFailed } from "../../../_internal/_utf8/main.mts";
 import { RangeException } from "../../../_internal/range_error/mod.mts";
 
 // uint16の配列であることが確定しているとき、サロゲートペアではない事を示す用
@@ -22,4 +21,11 @@ export function decodingFailed(
 }
 
 // TextEncoderのエンコード失敗はTypeErrorなので、そちらに寄せた
-export { _encodingFailed as encodingFailed };
+export function encodingFailed(
+  encodingName: string,
+  target: string,
+): TypeError {
+  const msg =
+    `${target} must be a string that can be encoded in ${encodingName}`;
+  return new TypeError(msg);
+}

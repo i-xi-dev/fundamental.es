@@ -7,13 +7,13 @@ import { _EncoderOptions } from "../_text_encoding/_encoder_options.mts";
 import { _Fallback } from "../_text_encoding/_fallback.mts";
 import { _UTF_8_NAME } from "./_const.mts";
 
-const _decoders: Record<_Fallback, TextDecoder> = {};
+const _decoders: Record<number, TextDecoder> = {};
 
 function _getDecoder(options?: _DecoderOptions): TextDecoder {
-  const ignoreBOM = options?.noRemoveBom === true;
   const fatal = options?.fallback !== _Fallback.REPLACEMENT;
+  const ignoreBOM = options?.noRemoveBom === true;
 
-  const key = `${fatal ? "1" : "0"}-${ignoreBOM ? "1" : "0"}`;
+  const key = (fatal ? 0b10 : 0b00) | (ignoreBOM ? 0b1 : 0b0);
   _decoders[key] = _decoders[key] ?? new TextDecoder(_UTF_8_NAME, {
     fatal,
     ignoreBOM,

@@ -8,8 +8,7 @@ import {
 } from "../_/_type_ext/_non_surrogate_code_point.mts";
 import { _isUint16 } from "../../numerics/_/_type_alias/_uint16.mts";
 import { _TextualException } from "../_internal/error/mod.mts";
-import { _Utf8 } from "../../_internal/_utf8/mod.mts";
-import { _utf8Encode } from "../_utf_8/_func.mts";
+import { _utf8Decode, _utf8Encode } from "../_utf_8/_func.mts";
 import { RangeException } from "../../_internal/range_error/mod.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 
@@ -30,7 +29,7 @@ export function fromBytes(bytes: TypeAlias.Bytes): _char32 {
   if ((bytes.byteLength > 0) && (bytes.byteLength <= 4)) {
     let t: string;
     try {
-      t = _Utf8.decode(bytes, true, true);
+      t = _utf8Decode(bytes, { fallback: "exception", noRemoveBom: true });
     } catch {
       throw RangeException.of(
         "Input must be a valid UTF-8 encoded byte sequence",

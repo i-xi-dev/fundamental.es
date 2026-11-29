@@ -1,6 +1,6 @@
 import type { TypeAlias } from "../../../_internal/type_alias/mod.mts";
 import { _DecodeFunc, _DecoderInit } from "../_decoder_init.mts";
-import { _Utf8 } from "../../../_internal/_utf8/mod.mts";
+import { _UTF_8_NAME } from "../../_utf_8/_const.mts";
 import { DecoderOptions } from "../decoder_options.mts";
 import { Fallback } from "../fallback.mts";
 
@@ -82,7 +82,7 @@ function _regulate(bytes: TypeAlias.Bytes, allowPending?: boolean): {
 }
 
 function _createDecode(fatal?: boolean): _DecodeFunc {
-  const decoder = new TextDecoder(_Utf8.NAME, {
+  const decoder = new TextDecoder(_UTF_8_NAME, {
     fatal: fatal === true,
     ignoreBOM: true,
   });
@@ -101,7 +101,7 @@ function _createDecode(fatal?: boolean): _DecodeFunc {
 
 export function _createDecoderInit(options?: DecoderOptions): _DecoderInit {
   return {
-    name: _Utf8.NAME.toLowerCase(),
+    name: _UTF_8_NAME.toLowerCase(),
     bomBytes: Uint8Array.of(0xEF, 0xBB, 0xBF),
     fallback: (options?.fatal === true)
       ? Fallback.EXCEPTION
