@@ -32,13 +32,21 @@ export {
   _isCodePoint as isCodePoint,
 } from "./_/_type_alias/_code_point.mts";
 
+import { _char8FromByte, _char8ToByte } from "./_char8/func.mts";
+export namespace Char8 {
+  export const fromByte = _char8FromByte;
+  export const toByte = _char8ToByte;
+}
+
+import _CodePlane from "./_code_plane/_enum.mts";
+export { _CodePlane as CodePlane };
+
 // -------------------------------------------------------------------
 
 //TODO
 
-export { Char16, Char32, Char8 } from "./char_x/mod.mts";
+export { Char16, Char32 } from "./char_x/mod.mts";
 // export { CodeBlock } from "./code_block/mod.mts";
-export { CodePlane } from "./code_plane.mts";
 export { CodePoint } from "./code_point/mod.mts";
 export { CodePointRange } from "./code_point_range/mod.mts";
 export { Encoding } from "./text_encoding/mod.mts";

@@ -4,9 +4,9 @@ import type { TypeAlias } from "../../../_internal/type_alias/mod.mts";
 import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import { _assertString } from "../../../_/_type/_string.mts";
 import {
-  _byteToChar8,
+  _char8FromByte,
   _char8ToByte,
-} from "../../../textuals/_internal/common.mts";
+} from "../../../textuals/_char8/func.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _isUint8 } from "../../../numerics/_/_type/_uint8.mts";
 import { Byte } from "../../byte/mod.mts";
@@ -125,7 +125,7 @@ export function _encode(
     ) {
       return `${_Char.PERCENT_SIGN}${Byte.toString(byte).toUpperCase()}`;
     }
-    return _byteToChar8(byte as _uint8);
+    return _char8FromByte(byte as _uint8);
   }).join(Text.EMPTY);
 }
 

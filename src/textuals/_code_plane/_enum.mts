@@ -1,5 +1,4 @@
-// Record<string | symbol, _codeplane>
-export const CodePlane = {
+export default {
   BMP: 0,
   SMP: 1,
   SIP: 2,

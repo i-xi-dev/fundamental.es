@@ -4,9 +4,9 @@ import type { TypeAlias } from "../../../_internal/type_alias/mod.mts";
 import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import { _assertString } from "../../../_/_type/_string.mts";
 import {
-  _byteToChar8,
+  _char8FromByte,
   _char8ToByte,
-} from "../../../textuals/_internal/common.mts";
+} from "../../../textuals/_char8/func.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { Text } from "../../../textuals/mod.mts";
 
@@ -25,7 +25,7 @@ export function _decode(text: string): TypeAlias.Bytes {
 export function _encode(bytes: TypeAlias.Bytes): string {
   _assertNonSharedUint8Array(bytes, "Input");
 
-  return Array.from(bytes, (byte) => _byteToChar8(byte as _uint8)).join(
+  return Array.from(bytes, (byte) => _char8FromByte(byte as _uint8)).join(
     Text.EMPTY,
   );
 }

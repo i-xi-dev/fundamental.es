@@ -86,7 +86,7 @@ function _inRanges(
   );
 }
 
-// shortcut of ```CodePointRange.fromCodePlane(CodePlane.BMP).contains(codePoint)```
+// shortcut of ```CodePointRange.fromCodePlane(_CodePlane.BMP).contains(codePoint)```
 export function inBmp(codePoint: _codepoint): boolean {
   return _inRanges(codePoint, [[0, 0xFFFF]]);
 }
