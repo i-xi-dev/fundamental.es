@@ -8,53 +8,25 @@ import {
 // import { _BLOCK_RANGE } from "../code_block/_range.mts";
 import { _isUint16 } from "../../numerics/_/_type_alias/_uint16.mts";
 import { _TextualException } from "../_internal/error/mod.mts";
-import { Radix } from "../../numerics/mod.mts";
-import { RangeException } from "../../_internal/range_error/mod.mts";
-import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import _Char from "../_char/_enum.mts";
 
-export function toString(codePoint: _codepoint): string {
-  _assertCodePoint(codePoint, "Input");
-  return `U+${
-    codePoint.toString(Radix.HEXADECIMAL).toUpperCase().padStart(
-      4,
-      _Char.DIGIT_ZERO,
-    )
-  }`;
-}
+import {
+  _codePlaneOfCodePoint,
+  _codePointFromUint16s,
+  _codePointToString,
+  _isHighSurrogateCodePoint,
+  _isLowSurrogateCodePoint,
+  _isSurrogateCodePoint,
+} from "../_code_point/_func.mts";
 
-export function codePlaneOf(codePoint: _codepoint): _codeplane {
-  _assertCodePoint(codePoint, "Input");
-  return Math.trunc(codePoint / 0x10000) as _codeplane;
-}
-
-//XXX fromUint16s(...charCodes) の方が良いか？
-export function fromUint16s(
-  charCodes:
-    /* [_uint16] | [_uint16, _uint16] */
-    Array<_uint16>,
-): _codepoint {
-  if (Array.isArray(charCodes) && charCodes.every((c) => _isUint16(c))) {
-    if (charCodes.length <= 0) {
-      throw RangeException.lengthTooShort("Input", 1);
-    } else if (charCodes.length > 2) {
-      throw RangeException.lengthTooLong("Input", 2);
-    }
-
-    if (charCodes.length === 1) {
-      return charCodes[0];
-    }
-
-    const [h, l] = charCodes;
-    if (isHighSurrogate(h) && isLowSurrogate(l)) {
-      return ((h - 0xD800) << 10) + (l - 0xDC00) + 0x10000;
-    }
-
-    throw _TextualException.mustBeSurrogatePair("input");
-  } else {
-    throw TypeAlias.Exception.mustBeArrayOfUintN(16, "Input");
-  }
-}
+export {
+  _codePlaneOfCodePoint as codePlaneOf,
+  _codePointFromUint16s as fromUint16s,
+  _codePointToString as toString,
+  _isHighSurrogateCodePoint as isHighSurrogate,
+  _isLowSurrogateCodePoint as isLowSurrogate,
+  _isSurrogateCodePoint as isSurrogate,
+};
 
 export function toUint16s(
   codePoint: _codepoint,
@@ -89,19 +61,6 @@ function _inRanges(
 // shortcut of ```CodePointRange.fromCodePlane(_CodePlane.BMP).contains(codePoint)```
 export function inBmp(codePoint: _codepoint): boolean {
   return _inRanges(codePoint, [[0, 0xFFFF]]);
-}
-
-export function isHighSurrogate(codePoint: _codepoint): boolean {
-  return _inRanges(codePoint, [[0xD800, 0xDBFF]]);
-}
-
-export function isLowSurrogate(codePoint: _codepoint): boolean {
-  return _inRanges(codePoint, [[0xDC00, 0xDFFF]]);
-}
-
-// shortcut of ```isHighSurrogate(codePoint) || isLowSurrogate(codePoint)```
-export function isSurrogate(codePoint: _codepoint): boolean {
-  return _inRanges(codePoint, [[0xD800, 0xDFFF]]);
 }
 
 const _VS: [number, number] = [0xFE00, 0xFE0F];
