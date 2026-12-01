@@ -4,7 +4,7 @@ import type {
   _codepoint,
 } from "./_/_type_alias/_def/_defs.mts";
 import { _assertCodePoint } from "./_/_type_alias/_code_point.mts";
-import { CodePoint } from "./code_point/mod.mts";
+import { _isSurrogateCodePoint } from "./_code_point/_func.mts";
 
 export type RuneInfo = {
   codePoint: _codepoint;
@@ -26,7 +26,7 @@ export namespace RuneInfo {
     _assertCodePoint(codePoint, "Input");
 
     if (options?.allowLoneSurrogate !== true) {
-      if (CodePoint.isSurrogate(codePoint) === true) {
+      if (_isSurrogateCodePoint(codePoint) === true) {
         throw new Error("TODO");
       }
     }

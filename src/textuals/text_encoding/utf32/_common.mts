@@ -2,9 +2,9 @@ import type { _char32 } from "../../_/_type_alias/_def/_defs.mts";
 import type { _safeint } from "../../../numerics/_/_type_alias/_def/_defs.mts";
 import { _DecodeResult } from "../_decoder_init.mts";
 import { _EncodeResult } from "../_encoder_init.mts";
+import { _isSurrogateCodePoint } from "../../_code_point/_func.mts";
 import { _regulateForEncoder } from "../_common.mts";
 import { _TextualException } from "../../_internal/error/mod.mts";
-import { CodePoint } from "../../code_point/mod.mts";
 import { EMPTY } from "../../text/main.mts";
 
 export const _BYTES_PER_RUNE = 4; // === Uint32.BYTE_LENGTH;
@@ -49,7 +49,7 @@ export function _decodeShared(
       uint32 = srcView.getUint32(i, littleEndian);
     }
 
-    if (CodePoint.isSurrogate(uint32) === true) {
+    if (_isSurrogateCodePoint(uint32) === true) {
       dstRunes.push(String.fromCodePoint(uint32));
       // writtenRuneCount += 1;
     } else {
@@ -104,7 +104,7 @@ export function _encodeShared(
     const rune = runes[i];
     const codePoint = rune.codePointAt(0)!;
 
-    if (CodePoint.isSurrogate(codePoint) === true) {
+    if (_isSurrogateCodePoint(codePoint) === true) {
       // 孤立サロゲート
       dstView.setUint32(
         writtenByteCount,

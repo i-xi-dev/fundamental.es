@@ -24,33 +24,6 @@ export function _codePlaneOfCodePoint(codePoint: _codepoint): _codeplane {
   return Math.trunc(codePoint / 0x10000) as _codeplane;
 }
 
-/** U+D800 */
-const _MIN_HIGH_SURROGATE = 0xD800;
-const _MAX_HIGH_SURROGATE = 0xDBFF;
-const _MIN_LOW_SURROGATE = 0xDC00;
-const _MAX_LOW_SURROGATE = 0xDFFF;
-
-export function _isHighSurrogateCodePoint(codePoint: _codepoint): boolean {
-  if (_isCodePoint(codePoint) !== true) {
-    return false;
-  }
-  return _inNumericRange(codePoint, _MIN_HIGH_SURROGATE, _MAX_HIGH_SURROGATE);
-}
-
-export function _isLowSurrogateCodePoint(codePoint: _codepoint): boolean {
-  if (_isCodePoint(codePoint) !== true) {
-    return false;
-  }
-  return _inNumericRange(codePoint, _MIN_LOW_SURROGATE, _MAX_LOW_SURROGATE);
-}
-
-export function _isSurrogateCodePoint(codePoint: _codepoint): boolean {
-  if (_isCodePoint(codePoint) !== true) {
-    return false;
-  }
-  return _inNumericRange(codePoint, _MIN_HIGH_SURROGATE, _MAX_LOW_SURROGATE);
-}
-
 // export function _codeBlockOfCodePoint(codePoint: _codepoint): string {
 //   _assertCodePoint(codePoint, "Input");
 //   for (const [blockName, range] of Object.entries(_BLOCK_RANGE)) {
@@ -60,6 +33,56 @@ export function _isSurrogateCodePoint(codePoint: _codepoint): boolean {
 //   }
 //   return "No_Block";
 // }
+
+/** U+D800 */
+const _HIGH_SURROGATE_MIN = 0xD800;
+const _HIGH_SURROGATE_MAX = 0xDBFF;
+const _LOW_SURROGATE_MIN = 0xDC00;
+const _LOW_SURROGATE_MAX = 0xDFFF;
+
+export function _isHighSurrogateCodePoint(codePoint: _codepoint): boolean {
+  if (_isCodePoint(codePoint) !== true) {
+    return false;
+  }
+  return _inNumericRange(codePoint, _HIGH_SURROGATE_MIN, _HIGH_SURROGATE_MAX);
+}
+
+export function _isLowSurrogateCodePoint(codePoint: _codepoint): boolean {
+  if (_isCodePoint(codePoint) !== true) {
+    return false;
+  }
+  return _inNumericRange(codePoint, _LOW_SURROGATE_MIN, _LOW_SURROGATE_MAX);
+}
+
+export function _isSurrogateCodePoint(codePoint: _codepoint): boolean {
+  if (_isCodePoint(codePoint) !== true) {
+    return false;
+  }
+  return _inNumericRange(codePoint, _HIGH_SURROGATE_MIN, _LOW_SURROGATE_MAX);
+}
+
+const _VS_MIN = 0xFE00;
+const _VS_MAX = 0xFE0F;
+const _VSS_MIN = 0xE0100;
+const _VSS_MAX = 0xE01EF;
+const _MONGOLIAN_VS_MIN = 0x180B;
+const _MONGOLIAN_VS_MAX = 0x180F;
+
+export function _isVariationSelectorCodePoint(codePoint: _codepoint): boolean {
+  if (_isCodePoint(codePoint) !== true) {
+    return false;
+  }
+  return _inNumericRange(codePoint, _VS_MIN, _VS_MAX) ||
+    _inNumericRange(codePoint, _VSS_MIN, _VSS_MAX) ||
+    _inNumericRange(codePoint, _MONGOLIAN_VS_MIN, _MONGOLIAN_VS_MAX);
+}
+
+const _BMP_MIN = 0;
+const _BMP_MAX = /*TODO _Uint16.MAX_VALUE */ 0xFFFF;
+
+export function _inBmp(codePoint: _codepoint): boolean {
+  return _inNumericRange(codePoint, _BMP_MIN, _BMP_MAX);
+}
 
 //TODO _fromBytes
 //TODO inPlane(s) IntegerRangeを作れば良いだけでは
@@ -94,8 +117,8 @@ export function _codePointFromUint16s(
 
     const [h, l] = charCodes;
     if (_isHighSurrogateCodePoint(h) && _isLowSurrogateCodePoint(l)) {
-      return ((h - _MIN_HIGH_SURROGATE) << 10) +
-        (l - _MIN_LOW_SURROGATE) +
+      return ((h - _HIGH_SURROGATE_MIN) << 10) +
+        (l - _LOW_SURROGATE_MIN) +
         0x10000;
     }
 
@@ -103,4 +126,18 @@ export function _codePointFromUint16s(
   } else {
     throw __TypeAlias.Exception.mustBeArrayOfUintN(16, "Input");
   }
+}
+
+export function _codePointToUint16s(
+  codePoint: _codepoint,
+): [_uint16] | [_uint16, _uint16] {
+  _assertCodePoint(codePoint, "Input");
+  if (codePoint <= _BMP_MAX) {
+    return [codePoint];
+  }
+
+  const p = codePoint - (_BMP_MAX + 1);
+  const highSurrogate = (p >> 10) + _HIGH_SURROGATE_MIN;
+  const lowSurrogate = (p & 0x3FF) + _LOW_SURROGATE_MIN;
+  return [highSurrogate, lowSurrogate];
 }

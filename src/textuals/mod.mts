@@ -33,13 +33,38 @@ export {
 } from "./_/_type_alias/_code_point.mts";
 
 import { _char8FromByte, _char8ToByte } from "./_char8/func.mts";
-export namespace Char8 {
-  export const fromByte = _char8FromByte;
-  export const toByte = _char8ToByte;
-}
+export const Char8 = {
+  fromByte: _char8FromByte,
+  toByte: _char8ToByte,
+};
 
-import _CodePlane from "./_code_plane/_enum.mts";
-export { _CodePlane as CodePlane };
+import _CodePlaneValues from "./_code_plane/_enum.mts";
+export { _CodePlaneValues as CodePlane };
+
+import _CodePointValues from "./_code_point/_enum.mts";
+import {
+  _codePlaneOfCodePoint,
+  _codePointFromUint16s,
+  _codePointToString,
+  _codePointToUint16s,
+  _inBmp,
+  _isHighSurrogateCodePoint,
+  _isLowSurrogateCodePoint,
+  _isSurrogateCodePoint,
+  _isVariationSelectorCodePoint,
+} from "./_code_point/_func.mts";
+export const CodePoint = {
+  ..._CodePointValues,
+  codePlaneOf: _codePlaneOfCodePoint,
+  fromUint16s: _codePointFromUint16s,
+  toString: _codePointToString,
+  toUint16s: _codePointToUint16s,
+  inBmp: _inBmp,
+  isHighSurrogate: _isHighSurrogateCodePoint,
+  isLowSurrogate: _isLowSurrogateCodePoint,
+  isSurrogate: _isSurrogateCodePoint,
+  isVariationSelector: _isVariationSelectorCodePoint,
+};
 
 // -------------------------------------------------------------------
 
@@ -47,7 +72,6 @@ export { _CodePlane as CodePlane };
 
 export { Char16, Char32 } from "./char_x/mod.mts";
 // export { CodeBlock } from "./code_block/mod.mts";
-export { CodePoint } from "./code_point/mod.mts";
 export { CodePointRange } from "./code_point_range/mod.mts";
 export { Encoding } from "./text_encoding/mod.mts";
 export { Text } from "./text/mod.mts";
