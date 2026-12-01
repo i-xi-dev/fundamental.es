@@ -32,10 +32,19 @@ export {
   _isCodePoint as isCodePoint,
 } from "./_/_type_alias/_code_point.mts";
 
+import _CharValues from "./_char/_enum.mts";
+export { _CharValues as Char };
+
 import { _char8FromByte, _char8ToByte } from "./_char8/func.mts";
 export const Char8 = {
   fromByte: _char8FromByte,
   toByte: _char8ToByte,
+};
+
+import { _char16FromUint16, _char16ToUint16 } from "./_char16/_func.mts";
+export const Char16 = {
+  fromUint16: _char16FromUint16,
+  toUint16: _char16ToUint16,
 };
 
 import _CodePlaneValues from "./_code_plane/_enum.mts";
@@ -70,7 +79,7 @@ export const CodePoint = {
 
 //TODO
 
-export { Char16, Char32 } from "./char_x/mod.mts";
+export { Char32 } from "./char_x/mod.mts";
 // export { CodeBlock } from "./code_block/mod.mts";
 export { CodePointRange } from "./code_point_range/mod.mts";
 export { Encoding } from "./text_encoding/mod.mts";
