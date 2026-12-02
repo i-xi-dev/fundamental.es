@@ -18,10 +18,10 @@ Deno.test("Textuals.Char32.fromBytes()", () => {
 
   assertThrows(
     () => {
-      Char32.fromBytes([0] as unknown as Uint8Array<ArrayBuffer>);
+      Char32.fromBytes([0] as unknown as Uint8Array);
     },
     TypeError,
-    "Input must be an `Uint8Array` that references an `ArrayBuffer`",
+    "Input must be an `Uint8Array`",
   );
 
   assertThrows(
