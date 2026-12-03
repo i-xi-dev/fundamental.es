@@ -1,6 +1,6 @@
 import { _EncodeFunc, _EncoderInit } from "../_encoder_init.mts";
 import { _regulateForEncoder } from "../_common.mts";
-import { _TextualException } from "../../_internal/error/mod.mts";
+import { _textEncoderError } from "../../_text_encoding/_.mts";
 import { _UTF_8_NAME } from "../../_utf_8/_const.mts";
 import { EncoderOptions } from "../encoder_options.mts";
 import { Fallback } from "../fallback.mts";
@@ -16,7 +16,7 @@ function _createEncode(fatal?: boolean): _EncodeFunc {
 
     if (fatal === true) {
       if (textToEncode.isWellFormed() !== true) {
-        throw _TextualException.encodingFailed(_UTF_8_NAME, "Input");
+        throw _textEncoderError(_UTF_8_NAME, "Input");
       }
     }
 

@@ -1,5 +1,5 @@
 // https://www.unicode.org/Public/UNIDATA/Blocks.txt 18.0.0
-export const CodeBlock = {
+export default {
   BASIC_LATIN: "Basic Latin",
   LATIN_1_SUPPLEMENT: "Latin-1 Supplement",
   LATIN_EXTENDED_A: "Latin Extended-A",

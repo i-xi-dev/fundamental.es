@@ -4,7 +4,7 @@ import { _DecodeResult } from "../_decoder_init.mts";
 import { _EncodeResult } from "../_encoder_init.mts";
 import { _isSurrogateCodePoint } from "../../_code_point/_func.mts";
 import { _regulateForEncoder } from "../_common.mts";
-import { _TextualException } from "../../_internal/error/mod.mts";
+import { _textEncoderError } from "../../_text_encoding/_.mts";
 import { EMPTY } from "../../text/main.mts";
 
 export const _BYTES_PER_RUNE = 4; // === Uint32.BYTE_LENGTH;
@@ -88,7 +88,7 @@ export function _encodeShared(
 
   if (fatal === true) {
     if (textToEncode.isWellFormed() !== true) {
-      throw _TextualException.encodingFailed(name, "Input");
+      throw _textEncoderError(name, "Input");
     }
   }
 
