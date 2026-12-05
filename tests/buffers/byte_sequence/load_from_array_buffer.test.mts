@@ -67,7 +67,7 @@ Deno.test("Buffers.ByteSequence.prototype.loadFromArrayBuffer() - insertAt", () 
       b.loadFromArrayBuffer(testdata.buffer, { insertAt: -1 });
     },
     RangeError,
-    "Insertion position is out of range",
+    "Insertion position must be 0 or greater",
   );
 
   const b2 = Buffers.ByteSequence.create(24);
@@ -77,7 +77,7 @@ Deno.test("Buffers.ByteSequence.prototype.loadFromArrayBuffer() - insertAt", () 
       b2.loadFromArrayBuffer(testdata.buffer, { insertAt: 100 });
     },
     RangeError,
-    "Insertion position is out of range",
+    "Insertion position must be 3 or less",
   );
 
   const b3 = Buffers.ByteSequence.create(24);

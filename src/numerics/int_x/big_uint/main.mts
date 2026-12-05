@@ -13,6 +13,7 @@ import {
 import { _clampBigInt } from "../../_internal/common.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _normalizeOffset } from "../_utils.mts";
+import { _rangeOverflow } from "../../../_/_range_error/_func.mts";
 import { BigIntegerClosedRange, type ClosedRange } from "../../range/mod.mts";
 import { Byte } from "../../../buffers/byte/mod.mts";
 import { ByteOrder } from "../../../buffers/byte_order.mts";
@@ -103,7 +104,7 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
     }
 
     if (result > this.#range.max) { // #bitLength % 8 === 0のときは発生しない
-      throw RangeException.rangeOverflow(this.#range.max, "Input");
+      throw _rangeOverflow(this.#range.max, "Input");
     }
     return result as T;
   }

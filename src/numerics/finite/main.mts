@@ -1,7 +1,7 @@
 import type { _finite } from "../_/_type_alias/_def/_defs.mts";
 import { _assertFinite } from "../_/_type_alias/_finite.mts";
 import { _clampFinite, _normalizeFinite } from "../_internal/common.mts";
-import { RangeException } from "../../_internal/range_error/mod.mts";
+import { _rangeInvalid } from "../../_/_range_error/_func.mts";
 
 export function normalize<T extends _finite>(value: _finite): T {
   _assertFinite(value, "Input");
@@ -15,7 +15,7 @@ export function clamp<T extends _finite>(value: _finite, min: T, max: T): T {
   _assertFinite(min, "Lower bound");
   _assertFinite(max, "Upper bound");
   if (min > max) {
-    throw RangeException.rangeInvalid();
+    throw _rangeInvalid();
   }
 
   return _clampFinite<T>(value, min, max);

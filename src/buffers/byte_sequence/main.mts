@@ -20,6 +20,11 @@ import { _isNullOrUndefined } from "../../_/_.mts";
 import { _isNumber } from "../../_/_type/_number.mts";
 import { _isUint8 } from "../../numerics/_/_type/_uint8.mts";
 import { _NumericException } from "../../numerics/_internal/error/mod.mts";
+import {
+  _rangeInvalid,
+  _rangeOverflow,
+  _rangeUnderflow,
+} from "../../_/_range_error/_func.mts";
 import { _utf8Encode } from "../../textuals/_utf_8/_func.mts";
 import { Base64 } from "../bytes_encoding/base64/mod.mts";
 import { BigUint, BigUint64 } from "../../numerics/int_x/big_uint/mod.mts";
@@ -563,21 +568,21 @@ export class ByteSequence {
     const adjEnd = end ?? this.#loadedCount;
 
     if (adjStart < 0) {
-      throw RangeException.rangeUnderflow(0, "Start index");
+      throw _rangeUnderflow(0, "Start index");
     }
     if (adjEnd < 0) {
-      throw RangeException.rangeUnderflow(0, "End index");
+      throw _rangeUnderflow(0, "End index");
     }
 
     if (adjStart > this.#loadedCount) {
-      throw RangeException.rangeOverflow(this.#loadedCount, "Start index");
+      throw _rangeOverflow(this.#loadedCount, "Start index");
     }
     if (adjEnd > this.#loadedCount) {
-      throw RangeException.rangeOverflow(this.#loadedCount, "End index");
+      throw _rangeOverflow(this.#loadedCount, "End index");
     }
 
     if (adjStart > adjEnd) {
-      throw RangeException.rangeInvalid();
+      throw _rangeInvalid();
     }
 
     const buffer = this.#buffer.slice(start, end); //XXX sliceの結果はresizable:falseになる
@@ -589,10 +594,10 @@ export class ByteSequence {
 
     _assertSafeInteger(index, "Input");
     if (index < 0) {
-      throw RangeException.rangeUnderflow(0, "Input");
+      throw _rangeUnderflow(0, "Input");
     }
     if (index >= this.#loadedCount) {
-      throw RangeException.rangeOverflow(this.#loadedCount, "Input");
+      throw _rangeOverflow(this.#loadedCount, "Input");
     }
 
     return this.#view[index] as _uint8;
@@ -654,15 +659,17 @@ export class ByteSequence {
       return;
     }
 
-    if (
-      _isNumber(test) && SafeInteger.isNonNegative(test) &&
-      (test < this.#loadedCount)
-    ) {
+    if (_isNumber(test) && _isSafeInteger(test)) {
+      if (test < 0) {
+        throw _rangeUnderflow(0, "Insertion position");
+      } else if (test > this.#loadedCount) {
+        throw _rangeOverflow(this.#loadedCount, "Insertion position");
+      }
       // 整数かつ #loadedCount 未満はok
       return;
     }
 
-    throw RangeException.of("Insertion position is out of range"); // number型ですらないかもしれないが、そこまでは知らん
+    throw _mustBeSafeInteger("Insertion position");
   }
 
   #appendByte(byte: _uint8): void {

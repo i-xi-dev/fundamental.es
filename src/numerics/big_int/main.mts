@@ -1,6 +1,6 @@
 import { _assertBigInteger } from "../../_/_type/_bigint.mts";
 import { _clampBigInt } from "../_internal/common.mts";
-import { RangeException } from "../../_internal/range_error/mod.mts";
+import { _rangeInvalid } from "../../_/_range_error/_func.mts";
 
 export function clamp<T extends bigint>(
   value: bigint,
@@ -11,7 +11,7 @@ export function clamp<T extends bigint>(
   _assertBigInteger(min, "Lower bound");
   _assertBigInteger(max, "Upper bound");
   if (min > max) {
-    throw RangeException.rangeInvalid();
+    throw _rangeInvalid();
   }
 
   return _clampBigInt<T>(value, min, max);

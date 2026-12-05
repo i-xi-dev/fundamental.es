@@ -66,6 +66,6 @@ Deno.test("Buffers.ByteSequence.prototype.loadFromUint8Iterable() - insertAt", (
       b2.loadFromUint8Iterable(Uint8Array.of(255, 254, 253), { insertAt: 10 });
     },
     RangeError,
-    "Insertion position is out of range",
+    "Insertion position must be 3 or less",
   );
 });

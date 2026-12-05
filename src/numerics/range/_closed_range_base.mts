@@ -1,6 +1,6 @@
 import type { _numeric } from "../_/_type_alias/_def/_defs.mts";
+import { _rangeInvalid } from "../../_/_range_error/_func.mts";
 import { ClosedRange } from "./closed_range.mts";
-import { RangeException } from "../../_internal/range_error/mod.mts";
 
 export abstract class _ClosedRangeBase<
   BaseT extends _numeric,
@@ -13,7 +13,7 @@ export abstract class _ClosedRangeBase<
     if ((this._isBaseT(min) && this._isBaseT(max)) !== true) {
       throw this._typeMismatch();
     } else if (min > max) {
-      throw RangeException.rangeInvalid();
+      throw _rangeInvalid();
     }
 
     this.#min = min;

@@ -4,26 +4,6 @@ export function of(message: string): RangeError {
   return new RangeError(message);
 }
 
-export function rangeOverflow(
-  upperLimit: _safeint | bigint,
-  target: string,
-): RangeError {
-  return of(`${target} must be ${upperLimit} or less`);
-}
-
-export function rangeUnderflow(
-  lowerLimit: _safeint | bigint,
-  target: string,
-): RangeError {
-  return of(`${target} must be ${lowerLimit} or greater`);
-}
-
-export function rangeInvalid(): RangeError {
-  return of(
-    `The upper limit of the range must be greater than or equal to the lower limit`,
-  );
-}
-
 export function lengthTooLong(
   target: string,
   upperBound: _safeint,

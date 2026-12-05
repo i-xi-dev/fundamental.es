@@ -56,9 +56,23 @@ Deno.test("Buffers.ByteSequence.prototype.fillRandom() - error", () => {
   const b4 = Buffers.ByteSequence.create(4);
   assertThrows(
     () => {
-      b4.fillRandom(1, { insertAt: 100 });
+      b4.fillRandom(1, { insertAt: "0" as unknown as number });
+    },
+    TypeError,
+    "Insertion position must be a safe-integer of type `number`",
+  );
+  assertThrows(
+    () => {
+      b4.fillRandom(1, { insertAt: -1 });
     },
     RangeError,
-    "Insertion position is out of range",
+    "Insertion position must be 0 or greater",
+  );
+  assertThrows(
+    () => {
+      b4.fillRandom(1, { insertAt: 4 });
+    },
+    RangeError,
+    "Insertion position must be 0 or less",
   );
 });

@@ -72,16 +72,23 @@ Deno.test("Buffers.ByteSequence.prototype.setByte() - insertAt", () => {
       b2.setByte(0x11, { insertAt: -1 });
     },
     RangeError,
-    "Insertion position is out of range",
+    "Insertion position must be 0 or greater",
   );
 
   const b3 = Buffers.ByteSequence.create(4);
+  assertThrows(
+    () => {
+      b3.setByte(0x11, { insertAt: 100 });
+    },
+    RangeError,
+    "Insertion position must be 0 or less",
+  );
   b3.setByte(0xFF);
   assertThrows(
     () => {
       b3.setByte(0x11, { insertAt: 100 });
     },
     RangeError,
-    "Insertion position is out of range",
+    "Insertion position must be 1 or less",
   );
 });

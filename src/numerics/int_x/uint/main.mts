@@ -17,6 +17,7 @@ import { _clampFinite } from "../../_internal/common.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _mustBeUintN } from "../../_/_type/_uint_n.mts";
 import { _normalizeOffset } from "../_utils.mts";
+import { _rangeOverflow } from "../../../_/_range_error/_func.mts";
 import { Byte } from "../../../buffers/byte/mod.mts";
 import { ByteOrder } from "../../../buffers/byte_order.mts";
 import { type ClosedRange, SafeIntegerClosedRange } from "../../range/mod.mts";
@@ -116,7 +117,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
     }
 
     if (result > this.#range.max) { // #bitLength % 8 === 0のときは発生しない
-      throw RangeException.rangeOverflow(this.#range.max, "Input");
+      throw _rangeOverflow(this.#range.max, "Input");
     }
     return result as T;
   }
