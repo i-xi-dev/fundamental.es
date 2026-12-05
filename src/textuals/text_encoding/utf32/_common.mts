@@ -4,7 +4,7 @@ import { _DecodeResult } from "../_decoder_init.mts";
 import { _EncodeResult } from "../_encoder_init.mts";
 import { _isSurrogateCodePoint } from "../../_code_point/_func.mts";
 import { _regulateForEncoder } from "../_common.mts";
-import { _textEncoderFailed } from "../../_text_encoding/_.mts";
+import { _textEncoderFailed } from "../../_text_encoding/_encoding_error.mts";
 import { EMPTY } from "../../text/main.mts";
 
 export const _BYTES_PER_RUNE = 4; // === Uint32.BYTE_LENGTH;

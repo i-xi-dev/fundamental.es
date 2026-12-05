@@ -1,5 +1,6 @@
 import type { _codeplane } from "./_def/_code_plane.mts";
-import { _inNumericRange, _typeMismatch } from "../../../_/_.mts";
+import { _inNumericRange } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 
 export function _isCodePlane(test: unknown): test is _codeplane {
   return Number.isSafeInteger(test) && _inNumericRange(test as number, 0, 16);

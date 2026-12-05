@@ -1,5 +1,6 @@
 import { _isFunction } from "./_function.mts";
-import { _isNullOrUndefined, _typeMismatch } from "../_.mts";
+import { _isNullOrUndefined } from "../_.mts";
+import { _typeMismatch } from "../_type_error/_func..mts";
 
 // ・[Symbol.asyncIterator]が関数であるかしかチェックしない（本当にイテレーターを返すかどうかはわからない）
 // ・AsyncIterable<T>のTは検査しようがない（検査したらイテレーターを消費してしまう）

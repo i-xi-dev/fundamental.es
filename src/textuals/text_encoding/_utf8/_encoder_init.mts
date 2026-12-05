@@ -1,6 +1,6 @@
 import { _EncodeFunc, _EncoderInit } from "../_encoder_init.mts";
 import { _regulateForEncoder } from "../_common.mts";
-import { _textEncoderFailed } from "../../_text_encoding/_.mts";
+import { _textEncoderFailed } from "../../_text_encoding/_encoding_error.mts";
 import { _UTF_8_NAME } from "../../_utf_8/_const.mts";
 import { EncoderOptions } from "../encoder_options.mts";
 import { Fallback } from "../fallback.mts";

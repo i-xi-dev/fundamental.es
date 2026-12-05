@@ -1,6 +1,6 @@
 import type { _char8 } from "./_def/_char8.mts";
 import { _isString } from "../../../_/_type/_string.mts";
-import { _typeMismatch } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 
 // deno-lint-ignore no-control-regex
 const _char8Regex = /^[\u0000-\u00FF]$/;

@@ -5,7 +5,7 @@ import { _isSafeInteger } from "../../numerics/_/_type_alias/_safe_int.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _roundToSafeInt } from "../../numerics/_internal/common.mts";
 import { _SRgbRgb } from "./_rgb.mts";
-import { _typeMismatch } from "../../_/_.mts";
+import { _typeMismatch } from "../../_/_type_error/_func..mts";
 import { RoundingMode, Uint8 } from "../../numerics/mod.mts";
 
 export type Rgb24 = {

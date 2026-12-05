@@ -3,7 +3,7 @@ import { _clampFinite } from "../../numerics/_internal/common.mts";
 import { _isNonNullObject } from "../../_/_type/_non_null_object.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _SRgbRgb } from "./_rgb.mts";
-import { _typeMismatch } from "../../_/_.mts";
+import { _typeMismatch } from "../../_/_type_error/_func..mts";
 import { Angle } from "../../geometrics/mod.mts";
 
 const _S_MIN = 0;

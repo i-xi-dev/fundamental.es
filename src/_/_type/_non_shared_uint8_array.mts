@@ -1,6 +1,6 @@
 import { _isArrayBuffer } from "./_array_buffer.mts";
 import { _isUint8Array } from "./_uint8_array.mts";
-import { _typeMismatch } from "../_.mts";
+import { _typeMismatch } from "../_type_error/_func..mts";
 
 // realm違いは偽になる
 export function _isNonSharedUint8Array(

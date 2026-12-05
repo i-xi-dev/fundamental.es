@@ -1,4 +1,5 @@
-import { _inNumericRange, _typeMismatch } from "../../../_/_.mts";
+import { _inNumericRange } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 
 export function _isCodePoint(test: number): boolean {
   return Number.isSafeInteger(test) &&

@@ -1,4 +1,4 @@
-import { _typeMismatch } from "../_.mts";
+import { _typeMismatch } from "../_type_error/_func..mts";
 
 // realm違いは偽になる
 export function _isUint8Array(

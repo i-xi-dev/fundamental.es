@@ -1,5 +1,5 @@
 import { _isCodePoint } from "../_type_alias/_code_point.mts";
-import { _typeMismatch } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 
 export function _isNonSurrogateCodePoint(test: number): boolean {
   return _isCodePoint(test) && ((test < 0xD800) || (test > 0xDFFF));

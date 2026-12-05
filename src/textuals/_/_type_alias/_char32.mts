@@ -1,5 +1,5 @@
 import { _isString } from "../../../_/_type/_string.mts";
-import { _typeMismatch } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 
 // lone surrogate を許容しない
 export function _isChar32(test: string): boolean {

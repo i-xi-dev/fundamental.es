@@ -1,5 +1,5 @@
 import { _isString } from "../../../_/_type/_string.mts";
-import { _typeMismatch } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 
 export function _isChar16(test: string): boolean {
   return _isString(test) && (test.length === 1);

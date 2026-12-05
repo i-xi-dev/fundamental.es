@@ -1,4 +1,4 @@
-import { _typeMismatch } from "../_.mts";
+import { _typeMismatch } from "../_type_error/_func..mts";
 
 export function _isBigInteger(test: unknown): test is bigint {
   return (typeof test === "bigint");

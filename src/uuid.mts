@@ -8,7 +8,7 @@ import { _bytesEquals } from "./buffers/_internal/common.mts";
 import { _isBigInteger } from "./_/_type/_bigint.mts";
 import { _isNonSharedUint8Array } from "./_/_type/_non_shared_uint8_array.mts";
 import { _isString } from "./_/_type/_string.mts";
-import { _typeMismatch } from "./_/_.mts";
+import { _typeMismatch } from "./_/_type_error/_func..mts";
 import { BigUint128, Uint8 } from "./numerics/mod.mts";
 import { Text } from "./textuals/mod.mts";
 

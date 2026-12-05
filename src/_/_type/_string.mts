@@ -1,4 +1,4 @@
-import { _typeMismatch } from "../_.mts";
+import { _typeMismatch } from "../_type_error/_func..mts";
 
 export function _isString(test: unknown): test is string {
   return (typeof test === "string");
