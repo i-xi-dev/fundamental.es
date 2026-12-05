@@ -1,9 +1,9 @@
 import type { _finite } from "../../numerics/_/_type_alias/_def/_defs.mts";
 import { _clampFinite } from "../../numerics/_internal/common.mts";
 import { _isNonNullObject } from "../../_/_type/_non_null_object.mts";
-import { _mustBe } from "../../_/_.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _SRgbRgb } from "./_rgb.mts";
+import { _typeMismatch } from "../../_/_.mts";
 import { Angle } from "../../geometrics/mod.mts";
 
 const _S_MIN = 0;
@@ -41,7 +41,7 @@ export namespace _Hsl {
 
   export function assert(test: unknown, label: string): asserts test is Hsl {
     if (is(test) !== true) {
-      throw _mustBe(
+      throw _typeMismatch(
         "an object with the `number`-type properties `h`, `s`, and `l`",
         label,
       );

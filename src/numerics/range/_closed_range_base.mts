@@ -11,7 +11,7 @@ export abstract class _ClosedRangeBase<
 
   constructor(min: T, max: T) {
     if ((this._isBaseT(min) && this._isBaseT(max)) !== true) {
-      throw this._typeError();
+      throw this._typeMismatch();
     } else if (min > max) {
       throw RangeException.rangeInvalid();
     }
@@ -30,7 +30,7 @@ export abstract class _ClosedRangeBase<
 
   protected abstract _isBaseT(test: unknown): test is BaseT;
 
-  protected abstract _typeError(): TypeError;
+  protected abstract _typeMismatch(): TypeError;
 
   contains(test: BaseT): boolean {
     return this._isBaseT(test) && (test >= this.#min) && (test <= this.#max);

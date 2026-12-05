@@ -8,7 +8,7 @@ import { _bytesEquals } from "./buffers/_internal/common.mts";
 import { _isBigInteger } from "./_/_type/_bigint.mts";
 import { _isNonSharedUint8Array } from "./_/_type/_non_shared_uint8_array.mts";
 import { _isString } from "./_/_type/_string.mts";
-import { _mustBe } from "./_/_.mts";
+import { _typeMismatch } from "./_/_.mts";
 import { BigUint128, Uint8 } from "./numerics/mod.mts";
 import { Text } from "./textuals/mod.mts";
 
@@ -219,14 +219,14 @@ export namespace Uuid {
 
   export function fromString(str: string): Uuid {
     if (_isUuidString(str) !== true) {
-      throw _mustBe("an UUID of type `string`", "Input");
+      throw _typeMismatch("an UUID of type `string`", "Input");
     }
     return _fromString(str);
   }
 
   // export function fromBigUint128(uint: _biguint128): Uuid {
   //   if (_isUuidBigInt(uint) !== true) {
-  //     throw _mustBe("an UUID of type `bigint`", "Input");
+  //     throw _typeMismatch("an UUID of type `bigint`", "Input");
   //   }
   //
   //   const bytes = BigUint128.toBytes(uint, ByteOrder.BIG_ENDIAN);
@@ -235,7 +235,7 @@ export namespace Uuid {
 
   export function fromBytes(bytes: TypeAlias.Bytes): Uuid {
     if (_isUuidBytes(bytes) !== true) {
-      throw _mustBe(
+      throw _typeMismatch(
         "an UUID bytes of type `Uint8Array<ArrayBuffer>`",
         "Input",
       );

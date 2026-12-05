@@ -1,4 +1,4 @@
-import { _mustBe } from "../_.mts";
+import { _typeMismatch } from "../_.mts";
 
 // realm違いは偽になる
 export function _isUint8Array(
@@ -8,7 +8,7 @@ export function _isUint8Array(
 }
 
 function _mustBeUint8Array(target: string): TypeError {
-  return _mustBe("an `Uint8Array`", target);
+  return _typeMismatch("an `Uint8Array`", target);
 }
 
 export function _assertUint8Array(

@@ -1,11 +1,11 @@
-import { _mustBe } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_.mts";
 
 export function _isFinite(test: number): boolean {
   return Number.isFinite(test);
 }
 
 function _mustBeFinite(target: string): TypeError {
-  return _mustBe("a finite number of type `number`", target);
+  return _typeMismatch("a finite number of type `number`", target);
 }
 
 export function _assertFinite(test: number, label: string): void {

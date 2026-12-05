@@ -23,7 +23,7 @@ class _SafeIntClosedRangeImpl<T extends _safeint = _safeint>
     return _isNumber(test) && _isSafeInteger(test);
   }
 
-  protected override _typeError(): TypeError {
+  protected override _typeMismatch(): TypeError {
     return _mustBeSafeInteger("Input");
   }
 }

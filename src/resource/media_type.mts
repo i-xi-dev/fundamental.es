@@ -1,4 +1,4 @@
-import { _mustBe } from "../_/_.mts";
+import { _typeMismatch } from "../_/_.mts";
 import { HttpUtils, StringUtils } from "../_common/mod.mts";
 import { Text } from "../textuals/mod.mts";
 import _Char from "../textuals/_char/_enum.mts";
@@ -123,10 +123,10 @@ export class MediaType {
     parameters: Array<_Parameter> = [],
   ) {
     if (StringUtils.rangesMatches(typeName, RangeSet.HTTP_TOKEN) !== true) {
-      throw _mustBe("a valid type of MIME type", "Type");
+      throw _typeMismatch("a valid type of MIME type", "Type");
     }
     if (StringUtils.rangesMatches(subtypeName, RangeSet.HTTP_TOKEN) !== true) {
-      throw _mustBe("a valid subtype of MIME type", "Subtype");
+      throw _typeMismatch("a valid subtype of MIME type", "Subtype");
     }
 
     const parameterMap = new Map(parameters.map((entry) => {
@@ -136,7 +136,7 @@ export class MediaType {
       ];
     }));
     if (parameters.length !== parameterMap.size) {
-      throw _mustBe(
+      throw _typeMismatch(
         "an `Array` that does not contain duplicate parameters",
         "Parameters",
       );
@@ -235,7 +235,7 @@ export class MediaType {
     const { collected: typeName, progression: typeNameLength } =
       _collectTypeName(work);
     if (typeNameLength <= 0) {
-      throw _mustBe(
+      throw _typeMismatch(
         "a string starting with a valid MIME type’s type",
         "Input",
       );

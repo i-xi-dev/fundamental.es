@@ -1,11 +1,11 @@
-import { _mustBe } from "../../../_/_.mts";
+import { _typeMismatch } from "../../../_/_.mts";
 
 export function _isSafeInteger(test: number): boolean {
   return Number.isSafeInteger(test);
 }
 
 export function _mustBeSafeInteger(target: string): TypeError {
-  return _mustBe("a safe-integer of type `number`", target);
+  return _typeMismatch("a safe-integer of type `number`", target);
 }
 
 export function _assertSafeInteger(test: number, label: string): void {

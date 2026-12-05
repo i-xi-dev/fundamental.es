@@ -1,5 +1,5 @@
 import { _isFunction } from "./_function.mts";
-import { _isNullOrUndefined, _mustBe } from "../_.mts";
+import { _isNullOrUndefined, _typeMismatch } from "../_.mts";
 
 // ・[Symbol.asyncIterator]が関数であるかしかチェックしない（本当にイテレーターを返すかどうかはわからない）
 // ・AsyncIterable<T>のTは検査しようがない（検査したらイテレーターを消費してしまう）
@@ -15,7 +15,7 @@ export function _isAsyncIterable(
 }
 
 function _mustBeAsyncIterable(target: string): TypeError {
-  return _mustBe("an `AsyncIterable`", target);
+  return _typeMismatch("an `AsyncIterable`", target);
 }
 
 // ・[Symbol.asyncIterator]が関数であるかしかチェックしない（本当にイテレーターを返すかどうかはわからない）

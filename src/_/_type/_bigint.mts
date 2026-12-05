@@ -1,11 +1,11 @@
-import { _mustBe } from "../_.mts";
+import { _typeMismatch } from "../_.mts";
 
 export function _isBigInteger(test: unknown): test is bigint {
   return (typeof test === "bigint");
 }
 
 export function _mustBeBigInteger(target: string): TypeError {
-  return _mustBe("a `bigint`", target);
+  return _typeMismatch("a `bigint`", target);
 }
 
 export function _assertBigInteger(

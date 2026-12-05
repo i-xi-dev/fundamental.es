@@ -1,4 +1,4 @@
-import { _mustBe } from "../_.mts";
+import { _typeMismatch } from "../_.mts";
 
 // realm違いは偽になる
 export function _isArrayBuffer(test: unknown): test is ArrayBuffer {
@@ -6,7 +6,7 @@ export function _isArrayBuffer(test: unknown): test is ArrayBuffer {
 }
 
 function _mustBeArrayBuffer(target: string): TypeError {
-  return _mustBe("an `ArrayBuffer`", target);
+  return _typeMismatch("an `ArrayBuffer`", target);
 }
 
 export function _assertArrayBuffer(

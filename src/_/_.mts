@@ -1,9 +1,5 @@
-function _typeErrorMessage(target: string, expectedType: string): string {
-  return `${target} must be ${expectedType}`;
-}
-
-export function _mustBe(typeDesc: string, target: string): TypeError {
-  const msg = _typeErrorMessage(target, typeDesc);
+export function _typeMismatch(expectedType: string, target: string): TypeError {
+  const msg = `${target} must be ${expectedType}`;
   return new TypeError(msg);
 }
 

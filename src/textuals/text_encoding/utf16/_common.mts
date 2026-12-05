@@ -1,7 +1,7 @@
 import { _EncodeResult } from "../_encoder_init.mts";
 import { _isSurrogateCodePoint } from "../../_code_point/_func.mts";
 import { _regulateForEncoder } from "../_common.mts";
-import { _textEncoderError } from "../../_text_encoding/_.mts";
+import { _textEncoderFailed } from "../../_text_encoding/_.mts";
 
 export const _BYTES_PER_CHAR = 2; // === Uint16.BYTE_LENGTH;
 
@@ -19,7 +19,7 @@ export function _encodeShared(
 
   if (fatal === true) {
     if (textToEncode.isWellFormed() !== true) {
-      throw _textEncoderError(name, "Input");
+      throw _textEncoderFailed(name, "Input");
     }
   }
 

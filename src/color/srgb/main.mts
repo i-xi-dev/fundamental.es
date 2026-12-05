@@ -4,11 +4,11 @@ import { _assertNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_arra
 import { _assertString } from "../../_/_type/_string.mts";
 import { _Hsl, Hsl as _HslType } from "./hsl.mts";
 import { _Hwb, Hwb as _HwbType } from "./hwb.mts";
-import { _mustBe } from "../../_/_.mts";
 import { _Rgb24, Rgb24 as _Rgb24Type } from "./rgb24.mts";
 import { _RgbColor } from "../_rgb_color.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _SRgbRgb } from "./_rgb.mts";
+import { _typeMismatch } from "../../_/_.mts";
 import { Text } from "../../textuals/mod.mts";
 
 const _hexRegex = /^#?[0-9a-f]{6}$/i;
@@ -79,7 +79,7 @@ export class SRgbColor extends _RgbColor {
   static fromBytes(bytes: TypeAlias.Bytes): SRgbColor {
     _assertNonSharedUint8Array(bytes, "Input");
     if (bytes.byteLength !== 3) {
-      throw _mustBe(
+      throw _typeMismatch(
         // "an `Uint8Array` with a length of 3 or greater",
         "an `Uint8Array` with a length of 3",
         "Input",
@@ -108,7 +108,7 @@ export class SRgbColor extends _RgbColor {
   static fromHexEncoded(hex: string): SRgbColor {
     _assertString(hex, "Input");
     if (_hexRegex.test(hex) !== true) {
-      throw _mustBe(
+      throw _typeMismatch(
         'a hexadecimal color value in the "RRGGBB" format',
         "Input",
       );
@@ -162,7 +162,7 @@ export class SRgbColor extends _RgbColor {
 
   #assert(test: unknown): asserts test is SRgbColor {
     if ((test instanceof SRgbColor) !== true) {
-      throw _mustBe("a `SRgbColor` object", "Input");
+      throw _typeMismatch("a `SRgbColor` object", "Input");
     }
   }
 

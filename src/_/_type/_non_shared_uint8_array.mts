@@ -1,6 +1,6 @@
 import { _isArrayBuffer } from "./_array_buffer.mts";
 import { _isUint8Array } from "./_uint8_array.mts";
-import { _mustBe } from "../_.mts";
+import { _typeMismatch } from "../_.mts";
 
 // realm違いは偽になる
 export function _isNonSharedUint8Array(
@@ -10,7 +10,10 @@ export function _isNonSharedUint8Array(
 }
 
 function _mustBeNonSharedUint8Array(target: string): TypeError {
-  return _mustBe("an `Uint8Array` that references an `ArrayBuffer`", target);
+  return _typeMismatch(
+    "an `Uint8Array` that references an `ArrayBuffer`",
+    target,
+  );
 }
 
 export function _assertNonSharedUint8Array(

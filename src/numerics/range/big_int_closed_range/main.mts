@@ -13,7 +13,7 @@ class _BigIntClosedRangeImpl<T extends bigint = bigint>
     return _isBigInteger(test);
   }
 
-  protected override _typeError(): TypeError {
+  protected override _typeMismatch(): TypeError {
     return _mustBeBigInteger("Input");
   }
 }
