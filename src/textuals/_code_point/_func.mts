@@ -7,6 +7,10 @@ import {
 } from "../_/_type_alias/_code_point.mts";
 import { _inNumericRange } from "../../_/_.mts";
 import { _isUint16 } from "../../numerics/_/_type_alias/_uint16.mts";
+import {
+  _rangeOverflow,
+  _rangeUnderflow,
+} from "../../_/_range_error/_func.mts";
 import { _TextualException as __TextualException } from "../_internal/error/mod.mts";
 import { Radix as __Radix } from "../../numerics/radix.mts";
 import { RangeException as __RangeException } from "../../_internal/range_error/mod.mts";
@@ -106,9 +110,9 @@ export function _codePointFromUint16s(
 ): _codepoint {
   if (Array.isArray(charCodes) && charCodes.every((c) => _isUint16(c))) {
     if (charCodes.length <= 0) {
-      throw __RangeException.lengthTooShort("Input", 1);
+      throw _rangeUnderflow(1, "The length of input");
     } else if (charCodes.length > 2) {
-      throw __RangeException.lengthTooLong("Input", 2);
+      throw _rangeOverflow(2, "The length of input");
     }
 
     if (charCodes.length === 1) {

@@ -7,6 +7,10 @@ import {
 } from "../_/_type_ext/_non_surrogate_code_point.mts";
 import { _assertUint8Array } from "../../_/_type/_uint8_array.mts";
 import { _isUint16 } from "../../numerics/_/_type_alias/_uint16.mts";
+import {
+  _rangeOverflow,
+  _rangeUnderflow,
+} from "../../_/_range_error/_func.mts";
 import { _utf8Decode, _utf8Encode } from "../_utf_8/_func.mts";
 import { RangeException as __RangeException } from "../../_internal/range_error/mod.mts";
 import { _TextualException as __TextualException } from "../_internal/error/mod.mts";
@@ -61,9 +65,9 @@ export function _char32FromUint16s(
 ): _char32 {
   if (Array.isArray(charCodes) && charCodes.every((c) => _isUint16(c))) {
     if (charCodes.length <= 0) {
-      throw __RangeException.lengthTooShort("Input", 1);
+      throw _rangeUnderflow(1, "The length of input");
     } else if (charCodes.length > 2) {
-      throw __RangeException.lengthTooLong("Input", 2);
+      throw _rangeOverflow(2, "The length of input");
     }
 
     if (charCodes.length === 1) {

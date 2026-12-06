@@ -61,7 +61,7 @@ Deno.test("Textuals.Char32.fromUint16s()", () => {
       Char32.fromUint16s([]);
     },
     RangeError,
-    "The length of Input must be 1 or greater",
+    "The length of input must be 1 or greater",
   );
 
   assertThrows(
@@ -69,7 +69,7 @@ Deno.test("Textuals.Char32.fromUint16s()", () => {
       Char32.fromUint16s([0, 0, 0]);
     },
     RangeError,
-    "The length of Input must be 2 or less",
+    "The length of input must be 2 or less",
   );
 
   assertThrows(

@@ -4,6 +4,7 @@ import type { _safeint } from "../../numerics/_/_type_alias/_def/_defs.mts";
 //   return new RangeError(message);
 // }
 
+// range-overflow, length-too-long
 export function _rangeOverflow(
   upperLimit: _safeint | bigint,
   target: string,
@@ -11,6 +12,7 @@ export function _rangeOverflow(
   return new RangeError(`${target} must be ${upperLimit} or less`);
 }
 
+// range-underflow, length-too-short
 export function _rangeUnderflow(
   lowerLimit: _safeint | bigint,
   target: string,

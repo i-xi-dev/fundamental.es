@@ -56,7 +56,7 @@ Deno.test("Textuals.CodePoint.fromUint16s()", () => {
       CodePoint.fromUint16s([]);
     },
     RangeError,
-    "The length of Input must be 1 or greater",
+    "The length of input must be 1 or greater",
   );
 
   assertThrows(
@@ -64,7 +64,7 @@ Deno.test("Textuals.CodePoint.fromUint16s()", () => {
       CodePoint.fromUint16s([0, 0, 0]);
     },
     RangeError,
-    "The length of Input must be 2 or less",
+    "The length of input must be 2 or less",
   );
 
   assertThrows(
