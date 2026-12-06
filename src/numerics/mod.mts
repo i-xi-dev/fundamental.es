@@ -11,6 +11,8 @@ export {
 import { _clampFinite, _normalizeFinite } from "./_finite/_func.mts";
 export const Finite = { clamp: _clampFinite, normalize: _normalizeFinite };
 
+export { _RoundingMode as RoundingMode } from "./_/_type/_rounding_mode.mts";
+
 //TODO
 
 export { _isNonNegative as isNonNegative } from "./_internal/common.mts";
@@ -34,6 +36,5 @@ export {
   SafeIntegerClosedRange,
 } from "./range/mod.mts";
 export { Radix } from "./radix.mts";
-export { RoundingMode } from "./rounding_mode.mts";
 export { SafeInteger } from "./safe_int/mod.mts";
 export { SafeIntegerArray } from "./array/mod.mts";

@@ -9,7 +9,7 @@ import {
 import { _mustBeUintN } from "../_/_type/_uint_n.mts";
 import { _normalizeFinite } from "../_finite/_func.mts";
 import { _NumericException } from "./error/mod.mts";
-import { RoundingMode } from "../rounding_mode.mts";
+import { _RoundingMode } from "../_/_type/_rounding_mode.mts";
 
 // numeric -----------------------------------------------------------
 
@@ -21,7 +21,7 @@ export function _isNonNegative(value: _finite | bigint): boolean {
 
 export function _roundToSafeInt(
   value: _finite,
-  roundingMode?: RoundingMode,
+  roundingMode?: _RoundingMode,
 ): _safeint {
   if (Number.isInteger(value)) {
     return _normalizeFinite<_safeint>(value);
@@ -45,28 +45,28 @@ export function _roundToSafeInt(
   };
 
   switch (roundingMode) {
-    case RoundingMode.CEIL:
+    case _RoundingMode.CEIL:
       return nearestP;
 
-    case RoundingMode.FLOOR:
+    case _RoundingMode.FLOOR:
       return nearestN;
 
-    case RoundingMode.TRUNC:
+    case _RoundingMode.TRUNC:
       return integralPart;
 
-    case RoundingMode.EXPAND:
+    case _RoundingMode.EXPAND:
       return sourceIsNegative ? nearestN : nearestP;
 
-    case RoundingMode.HALF_CEIL:
+    case _RoundingMode.HALF_CEIL:
       return halfUp();
 
-    case RoundingMode.HALF_FLOOR:
+    case _RoundingMode.HALF_FLOOR:
       return halfDown();
 
-    case RoundingMode.HALF_TRUNC:
+    case _RoundingMode.HALF_TRUNC:
       return sourceIsNegative ? halfUp() : halfDown();
 
-    case RoundingMode.HALF_EVEN:
+    case _RoundingMode.HALF_EVEN:
       if (sourceIsNegative) {
         if (value === nearestPH) {
           return integralPartIsEven ? integralPart : nearestN;
@@ -79,7 +79,7 @@ export function _roundToSafeInt(
       }
       return halfUp();
 
-    default: // case RoundingMode.HALF_EXPAND:
+    default: // case _RoundingMode.HALF_EXPAND:
       return sourceIsNegative ? halfDown() : halfUp();
   }
 }

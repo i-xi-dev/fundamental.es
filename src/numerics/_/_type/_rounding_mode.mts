@@ -1,4 +1,4 @@
-export const RoundingMode = {
+export const _RoundingMode = {
   CEIL: "ceil",
 
   EXPAND: "expand",
@@ -18,4 +18,4 @@ export const RoundingMode = {
   TRUNC: "trunc",
 } as const;
 
-export type RoundingMode = typeof RoundingMode[keyof typeof RoundingMode];
+export type _RoundingMode = typeof _RoundingMode[keyof typeof _RoundingMode];
