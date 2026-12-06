@@ -1,4 +1,4 @@
-import type { _finite } from "../numerics/_/_type_alias/_def/_defs.mts";
+import type { _finite } from "../numerics/_/_type_ext/_def/_defs.mts";
 import { _clampFinite } from "../numerics/_internal/common.mts";
 import { _isNonNullObject } from "../_/_type/_non_null_object.mts";
 import { _typeMismatch } from "../_/_type_error/_func..mts";

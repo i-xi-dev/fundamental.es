@@ -1,4 +1,4 @@
-import { _isCodePoint } from "../_type_alias/_code_point.mts";
+import { _isCodePoint } from "./_code_point.mts";
 import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 
 export function _isNonSurrogateCodePoint(test: number): boolean {

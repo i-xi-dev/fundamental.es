@@ -1,4 +1,4 @@
-import type { _safeint } from "../../numerics/_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
 import { _isArrayBuffer } from "../../_/_type/_array_buffer.mts";
 import { _isNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";

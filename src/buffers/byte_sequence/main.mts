@@ -1,4 +1,4 @@
-import type { _safeint } from "../../numerics/_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
 import { _assertArrayBuffer } from "../../_/_type/_array_buffer.mts";
 import { _assertAsyncIterable } from "../../_/_type/_async_iterable.mts";
@@ -8,7 +8,7 @@ import {
   _assertSafeInteger,
   _isSafeInteger,
   _mustBeSafeInteger,
-} from "../../numerics/_/_type_alias/_safe_int.mts";
+} from "../../numerics/_/_type_ext/_safe_int.mts";
 import { _assertString } from "../../_/_type/_string.mts";
 import {
   _bytesEquals,

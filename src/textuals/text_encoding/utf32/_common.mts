@@ -1,5 +1,5 @@
-import type { _char32 } from "../../_/_type_alias/_def/_defs.mts";
-import type { _safeint } from "../../../numerics/_/_type_alias/_def/_defs.mts";
+import type { _char32 } from "../../_/_type_ext/_def/_defs.mts";
+import type { _safeint } from "../../../numerics/_/_type_ext/_def/_defs.mts";
 import { _DecodeResult } from "../_decoder_init.mts";
 import { _EncodeResult } from "../_encoder_init.mts";
 import { _isSurrogateCodePoint } from "../../_code_point/_func.mts";

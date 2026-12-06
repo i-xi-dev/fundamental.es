@@ -1,4 +1,4 @@
-import type { _finite } from "../../numerics/_/_type_alias/_def/_defs.mts";
+import type { _finite } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import type { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { _assertNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";
 import { _assertString } from "../../_/_type/_string.mts";

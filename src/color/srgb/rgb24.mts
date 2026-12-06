@@ -1,7 +1,7 @@
-import type { _safeint } from "../../numerics/_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import { _isNonNullObject } from "../../_/_type/_non_null_object.mts";
 import { _isNumber } from "../../_/_type/_number.mts";
-import { _isSafeInteger } from "../../numerics/_/_type_alias/_safe_int.mts";
+import { _isSafeInteger } from "../../numerics/_/_type_ext/_safe_int.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _roundToSafeInt } from "../../numerics/_internal/common.mts";
 import { _SRgbRgb } from "./_rgb.mts";

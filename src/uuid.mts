@@ -1,7 +1,7 @@
 import type {
   _biguint128,
   _safeint,
-} from "./numerics/_/_type_alias/_def/_defs.mts";
+} from "./numerics/_/_type_ext/_def/_defs.mts";
 import type { _uint4 } from "./numerics/_/_type/_def/_uint4.mts";
 import type { TypeAlias } from "./_internal/type_alias/mod.mts";
 import { _bytesEquals } from "./buffers/_internal/common.mts";

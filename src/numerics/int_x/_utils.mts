@@ -1,4 +1,4 @@
-import type { _safeint } from "../_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../_/_type_ext/_def/_defs.mts";
 
 // for UintN.rotateLeft(x, offset)
 export function _normalizeOffset(

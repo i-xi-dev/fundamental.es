@@ -1,5 +1,5 @@
-import type { _finite } from "../_/_type_alias/_def/_defs.mts";
-import { _assertFinite } from "../_/_type_alias/_finite.mts";
+import type { _finite } from "../_/_type_ext/_def/_defs.mts";
+import { _assertFinite } from "../_/_type_ext/_finite.mts";
 import { _clampFinite, _normalizeFinite } from "../_internal/common.mts";
 import { _rangeInvalid } from "../../_/_range_error/_func.mts";
 

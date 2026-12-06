@@ -1,4 +1,4 @@
-import type { _safeint } from "../../numerics/_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import { _assertUint8 } from "../../numerics/_/_type/_uint8.mts";
 import { Radix } from "../../numerics/radix.mts";
 

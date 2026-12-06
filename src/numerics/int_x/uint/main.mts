@@ -4,7 +4,7 @@ import type {
   _uint24,
   _uint32,
   _uint48,
-} from "../../_/_type_alias/_def/_defs.mts";
+} from "../../_/_type_ext/_def/_defs.mts";
 import type { _uint6 } from "../../_/_type/_def/_uint6.mts";
 import type { _uint7 } from "../../_/_type/_def/_uint7.mts";
 import type { _uint8 } from "../../_/_type/_def/_uint8.mts";
@@ -12,7 +12,7 @@ import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_a
 import {
   _assertSafeInteger,
   _isSafeInteger,
-} from "../../_/_type_alias/_safe_int.mts";
+} from "../../_/_type_ext/_safe_int.mts";
 import { _clampFinite } from "../../_internal/common.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _mustBeUintN } from "../../_/_type/_uint_n.mts";

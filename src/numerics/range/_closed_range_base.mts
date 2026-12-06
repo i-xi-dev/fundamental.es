@@ -1,4 +1,4 @@
-import type { _numeric } from "../_/_type_alias/_def/_defs.mts";
+import type { _numeric } from "../_/_type_ext/_def/_defs.mts";
 import { _rangeInvalid } from "../../_/_range_error/_func.mts";
 import { ClosedRange } from "./closed_range.mts";
 

@@ -1,4 +1,4 @@
-import type { _finite } from "../numerics/_/_type_alias/_def/_defs.mts";
+import type { _finite } from "../numerics/_/_type_ext/_def/_defs.mts";
 import { RgbComponents } from "./rgb_components.mts";
 
 export abstract class _RgbColor {

@@ -1,12 +1,12 @@
-import type { _char32, _codepoint } from "../_/_type_alias/_def/_defs.mts";
-import type { _uint16 } from "../../numerics/_/_type_alias/_def/_defs.mts";
-import { _assertChar32, _isChar32 } from "../_/_type_alias/_char32.mts";
+import type { _char32, _codepoint } from "../_/_type_ext/_def/_defs.mts";
+import type { _uint16 } from "../../numerics/_/_type_ext/_def/_defs.mts";
+import { _assertChar32, _isChar32 } from "../_/_type_ext/_char32.mts";
 import {
   _assertNonSurrogateCodePoint,
   _isNonSurrogateCodePoint,
 } from "../_/_type_ext/_non_surrogate_code_point.mts";
 import { _assertUint8Array } from "../../_/_type/_uint8_array.mts";
-import { _isUint16 } from "../../numerics/_/_type_alias/_uint16.mts";
+import { _isUint16 } from "../../numerics/_/_type_ext/_uint16.mts";
 import {
   _rangeOverflow,
   _rangeUnderflow,

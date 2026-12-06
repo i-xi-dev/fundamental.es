@@ -2,14 +2,14 @@ import type {
   _biguint128,
   _biguint64,
   _safeint,
-} from "../../_/_type_alias/_def/_defs.mts";
+} from "../../_/_type_ext/_def/_defs.mts";
 import type { _uint8 } from "../../_/_type/_def/_uint8.mts";
 import { _assertBigInteger } from "../../../_/_type/_bigint.mts";
 import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import {
   _assertSafeInteger,
   _isSafeInteger,
-} from "../../_/_type_alias/_safe_int.mts";
+} from "../../_/_type_ext/_safe_int.mts";
 import { _clampBigInt } from "../../_internal/common.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _normalizeOffset } from "../_utils.mts";

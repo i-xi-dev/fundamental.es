@@ -1,4 +1,4 @@
-import type { _numeric } from "../_/_type_alias/_def/_defs.mts";
+import type { _numeric } from "../_/_type_ext/_def/_defs.mts";
 import { _Range } from "./_range.mts";
 
 export interface ClosedRange<

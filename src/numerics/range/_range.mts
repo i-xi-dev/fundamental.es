@@ -1,4 +1,4 @@
-import type { _numeric } from "../_/_type_alias/_def/_defs.mts";
+import type { _numeric } from "../_/_type_ext/_def/_defs.mts";
 
 export interface _Range<
   BaseT extends _numeric,

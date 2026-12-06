@@ -2,8 +2,8 @@ import type {
   _char16,
   _char32,
   _codepoint,
-} from "./_/_type_alias/_def/_defs.mts";
-import { _assertCodePoint } from "./_/_type_alias/_code_point.mts";
+} from "./_/_type_ext/_def/_defs.mts";
+import { _assertCodePoint } from "./_/_type_ext/_code_point.mts";
 import { _isSurrogateCodePoint } from "./_code_point/_func.mts";
 
 export type RuneInfo = {

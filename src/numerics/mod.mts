@@ -1,12 +1,12 @@
 export {
   _assertFinite as assertFinite,
   _isFinite as isFinite,
-} from "./_/_type_alias/_finite.mts";
+} from "./_/_type_ext/_finite.mts";
 
 export {
   _assertSafeInteger as assertSafeInteger,
   _isSafeInteger as isSafeInteger,
-} from "./_/_type_alias/_safe_int.mts";
+} from "./_/_type_ext/_safe_int.mts";
 
 //TODO
 

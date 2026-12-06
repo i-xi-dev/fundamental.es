@@ -1,7 +1,7 @@
 import type {
   _safeint,
   _uint32,
-} from "../../numerics/_/_type_alias/_def/_defs.mts";
+} from "../../numerics/_/_type_ext/_def/_defs.mts";
 import type { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { Byte } from "../byte/mod.mts";
 import { ByteOrder } from "../byte_order.mts";

@@ -15,12 +15,12 @@ export {
 export {
   _assertChar16 as assertChar16,
   _isChar16 as isChar16,
-} from "./_/_type_alias/_char16.mts";
+} from "./_/_type_ext/_char16.mts";
 
 export {
   _assertChar32 as assertChar32,
   _isChar32 as isChar32,
-} from "./_/_type_alias/_char32.mts";
+} from "./_/_type_ext/_char32.mts";
 
 export {
   _assertCodePlane as assertCodePlane,
@@ -30,7 +30,7 @@ export {
 export {
   _assertCodePoint as assertCodePoint,
   _isCodePoint as isCodePoint,
-} from "./_/_type_alias/_code_point.mts";
+} from "./_/_type_ext/_code_point.mts";
 
 import _CharValues from "./_char/_enum.mts";
 export { _CharValues as Char };

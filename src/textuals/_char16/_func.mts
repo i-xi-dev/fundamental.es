@@ -1,7 +1,7 @@
-import type { _char16 } from "../_/_type_alias/_def/_defs.mts";
-import type { _uint16 } from "../../numerics/_/_type_alias/_def/_defs.mts";
-import { _assertChar16 } from "../_/_type_alias/_char16.mts";
-import { _assertUint16 } from "../../numerics/_/_type_alias/_uint16.mts";
+import type { _char16 } from "../_/_type_ext/_def/_defs.mts";
+import type { _uint16 } from "../../numerics/_/_type_ext/_def/_defs.mts";
+import { _assertChar16 } from "../_/_type_ext/_char16.mts";
+import { _assertUint16 } from "../../numerics/_/_type_ext/_uint16.mts";
 
 // 孤立サロゲートを許容するが、
 // 孤立サロゲートはUTF-8符号化/復号 は出来ないので、fromBytes/toBytesでは孤立サロゲートはエラーになる

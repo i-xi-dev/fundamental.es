@@ -1,4 +1,4 @@
-import type { _codepoint } from "../../textuals/_/_type_alias/_def/_defs.mts";
+import type { _codepoint } from "../../textuals/_/_type_ext/_def/_defs.mts";
 import { _assertNonEmptyString } from "../../textuals/_/_type_ext/_non_empty_string.mts";
 import { _assertString, _isString } from "../../_/_type/_string.mts";
 import { Text } from "../../textuals/mod.mts";

@@ -2,11 +2,11 @@ import type {
   _char16,
   _char32,
   _codepoint,
-} from "../_/_type_alias/_def/_defs.mts";
+} from "../_/_type_ext/_def/_defs.mts";
 import type {
   _safeint,
   _uint16,
-} from "../../numerics/_/_type_alias/_def/_defs.mts";
+} from "../../numerics/_/_type_ext/_def/_defs.mts";
 import type { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { _assertString } from "../../_/_type/_string.mts";
 import { _assertWellFormedString } from "../_/_type_ext/_well_formed_string.mts";

@@ -1,4 +1,4 @@
-import type { _safeint } from "../numerics/_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../numerics/_/_type_ext/_def/_defs.mts";
 import { _typeMismatch } from "../_/_type_error/_func..mts";
 
 export function mustBeBigUintN(

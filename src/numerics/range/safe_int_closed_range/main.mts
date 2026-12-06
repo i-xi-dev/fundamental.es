@@ -1,11 +1,11 @@
-import type { _safeint } from "../../_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../../_/_type_ext/_def/_defs.mts";
 import { _ClosedRangeBase } from "../_closed_range_base.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _isNumber } from "../../../_/_type/_number.mts";
 import {
   _isSafeInteger,
   _mustBeSafeInteger,
-} from "../../_/_type_alias/_safe_int.mts";
+} from "../../_/_type_ext/_safe_int.mts";
 import { _normalizeFinite } from "../../_internal/common.mts";
 import { _NumericException } from "../../_internal/error/mod.mts";
 import { ClosedRange } from "../closed_range.mts";

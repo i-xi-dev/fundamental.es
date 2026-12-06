@@ -1,4 +1,4 @@
-import type { _safeint } from "../../numerics/_/_type_alias/_def/_defs.mts";
+import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 
 // range-overflow, length-too-long
 export function _rangeOverflow(
