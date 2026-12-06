@@ -1,11 +1,8 @@
 import type { _finite, _safeint } from "../_/_type_ext/_def/_defs.mts";
 import { _assertFinite } from "../_/_type_ext/_finite.mts";
-import {
-  _isEvenSafeInt,
-  _normalizeFinite,
-  _roundToSafeInt,
-} from "../_internal/common.mts";
+import { _isEvenSafeInteger } from "../_/_type_ext/_even_safe_int.mts";
 import { _isNonNegativeSafeInteger } from "../_/_type_ext/_non_negative_safe_int.mts";
+import { _normalizeFinite, _roundToSafeInt } from "../_internal/common.mts";
 import { _NumericException } from "../_internal/error/mod.mts";
 import { RoundingMode } from "../rounding_mode.mts";
 
@@ -17,7 +14,7 @@ export function assertNonNegative(test: _safeint, label: string): void {
   }
 }
 
-export { _isEvenSafeInt as isEven };
+export { _isEvenSafeInteger as isEven };
 
 export function round(
   value: _finite,

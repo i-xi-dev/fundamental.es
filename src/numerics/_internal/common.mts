@@ -1,5 +1,6 @@
 import type { _finite, _safeint } from "../_/_type_ext/_def/_defs.mts";
 import { _isBigInteger } from "../../_/_type/_bigint.mts";
+import { _isEvenSafeInteger } from "../_/_type_ext/_even_safe_int.mts";
 import { _isNumber } from "../../_/_type/_number.mts";
 import {
   _isSafeInteger,
@@ -31,10 +32,6 @@ export function _clampFinite<T extends _finite>(
 
 // safeint -----------------------------------------------------------
 
-export function _isEvenSafeInt(test: _safeint): boolean {
-  return _isSafeInteger(test) && ((test % 2) === 0);
-}
-
 export function _roundToSafeInt(
   value: _finite,
   roundingMode?: RoundingMode,
@@ -44,7 +41,7 @@ export function _roundToSafeInt(
   }
 
   const integralPart = _normalizeFinite<_safeint>(Math.trunc(value));
-  const integralPartIsEven = _isEvenSafeInt(integralPart);
+  const integralPartIsEven = _isEvenSafeInteger(integralPart);
 
   const nearestP = _normalizeFinite<_safeint>(Math.ceil(value));
   const nearestN = _normalizeFinite<_safeint>(Math.floor(value));
