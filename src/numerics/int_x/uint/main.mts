@@ -13,7 +13,7 @@ import {
   _assertSafeInteger,
   _isSafeInteger,
 } from "../../_/_type_ext/_safe_int.mts";
-import { _clampFinite } from "../../_internal/common.mts";
+import { _clampFinite } from "../../_finite/_func.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _mustBeUintN } from "../../_/_type/_uint_n.mts";
 import { _normalizeOffset } from "../_utils.mts";

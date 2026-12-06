@@ -7,6 +7,7 @@ import {
   _mustBeSafeInteger,
 } from "../_/_type_ext/_safe_int.mts";
 import { _mustBeUintN } from "../_/_type/_uint_n.mts";
+import { _normalizeFinite } from "../_finite/_func.mts";
 import { _NumericException } from "./error/mod.mts";
 import { RoundingMode } from "../rounding_mode.mts";
 
@@ -14,20 +15,6 @@ import { RoundingMode } from "../rounding_mode.mts";
 
 export function _isNonNegative(value: _finite | bigint): boolean {
   return (_isNumber(value) || _isBigInteger(value)) && (value >= 0);
-}
-
-// finite ------------------------------------------------------------
-
-export function _normalizeFinite<T extends _finite>(value: _finite): T {
-  return ((value === 0) ? (value + 0) : value) as T; // -0を0
-}
-
-export function _clampFinite<T extends _finite>(
-  value: _finite,
-  min: T,
-  max: T,
-): T {
-  return _normalizeFinite<T>(Math.min(Math.max(value, min), max));
 }
 
 // safeint -----------------------------------------------------------

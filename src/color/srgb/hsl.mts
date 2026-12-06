@@ -1,5 +1,5 @@
 import type { _finite } from "../../numerics/_/_type_ext/_def/_defs.mts";
-import { _clampFinite } from "../../numerics/_internal/common.mts";
+import { _clampFinite } from "../../numerics/_finite/_func.mts";
 import { _isNonNullObject } from "../../_/_type/_non_null_object.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _SRgbRgb } from "./_rgb.mts";

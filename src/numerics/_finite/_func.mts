@@ -1,16 +1,17 @@
 import type { _finite } from "../_/_type_ext/_def/_defs.mts";
 import { _assertFinite } from "../_/_type_ext/_finite.mts";
-import { _clampFinite, _normalizeFinite } from "../_internal/common.mts";
 import { _rangeInvalid } from "../../_/_range_error/_func.mts";
 
-export function normalize<T extends _finite>(value: _finite): T {
+export function _normalizeFinite<T extends _finite>(value: _finite): T {
   _assertFinite(value, "Input");
-  return _normalizeFinite(value);
+  return ((value === 0) ? (value + 0) : value) as T; // -0を0
 }
 
-// export isNonNegativeFinite
-
-export function clamp<T extends _finite>(value: _finite, min: T, max: T): T {
+export function _clampFinite<T extends _finite>(
+  value: _finite,
+  min: T,
+  max: T,
+): T {
   _assertFinite(value, "Input");
   _assertFinite(min, "Lower bound");
   _assertFinite(max, "Upper bound");
@@ -18,5 +19,5 @@ export function clamp<T extends _finite>(value: _finite, min: T, max: T): T {
     throw _rangeInvalid();
   }
 
-  return _clampFinite<T>(value, min, max);
+  return _normalizeFinite<T>(Math.min(Math.max(value, min), max));
 }

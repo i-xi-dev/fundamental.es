@@ -13,7 +13,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1n as unknown as number, 4);
     },
     TypeError,
-    "Input must be a safe-integer of type `number`",
+    "Lower bound must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -21,7 +21,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, 4n as unknown as number);
     },
     TypeError,
-    "Input must be a safe-integer of type `number`",
+    "Upper bound must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -29,7 +29,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, Number.NaN);
     },
     TypeError,
-    "Input must be a safe-integer of type `number`",
+    "Upper bound must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -37,7 +37,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, Number.POSITIVE_INFINITY);
     },
     TypeError,
-    "Input must be a safe-integer of type `number`",
+    "Upper bound must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -45,7 +45,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, 1.5);
     },
     TypeError,
-    "Input must be a safe-integer of type `number`",
+    "Upper bound must be a safe-integer of type `number`",
   );
 
   assertThrows(
