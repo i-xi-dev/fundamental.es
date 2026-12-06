@@ -31,7 +31,7 @@ export namespace CodePointRange {
   //   if (blockRange) {
   //     return SafeIntegerClosedRange.of(...blockRange); //XXX インスタンスは1つで良いのでは
   //   }
-  //   throw RangeException.of("Input must be a Unicode block name");
+  //   throw __RangeException.of("Input must be a Unicode block name");
   // }
 
   export function of(min: _codepoint, max: _codepoint): CodePointRange {

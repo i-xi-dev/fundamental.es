@@ -59,6 +59,6 @@ Deno.test("Buffers.ByteSequence.prototype.fillZeros() - error", () => {
       b4.fillZeros(1, { insertAt: 100 });
     },
     RangeError,
-    "Insertion position must be 0 or less",
+    "Insertion position must be 0",
   );
 });

@@ -66,13 +66,13 @@ Deno.test("Buffers.ByteSequence.prototype.fillRandom() - error", () => {
       b4.fillRandom(1, { insertAt: -1 });
     },
     RangeError,
-    "Insertion position must be 0 or greater",
+    "Insertion position must be 0",
   );
   assertThrows(
     () => {
       b4.fillRandom(1, { insertAt: 4 });
     },
     RangeError,
-    "Insertion position must be 0 or less",
+    "Insertion position must be 0",
   );
 });

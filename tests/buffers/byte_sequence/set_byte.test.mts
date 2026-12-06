@@ -81,7 +81,7 @@ Deno.test("Buffers.ByteSequence.prototype.setByte() - insertAt", () => {
       b3.setByte(0x11, { insertAt: 100 });
     },
     RangeError,
-    "Insertion position must be 0 or less",
+    "Insertion position must be 0",
   );
   b3.setByte(0xFF);
   assertThrows(

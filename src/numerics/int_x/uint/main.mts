@@ -17,12 +17,14 @@ import { _clampFinite } from "../../_internal/common.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _mustBeUintN } from "../../_/_type/_uint_n.mts";
 import { _normalizeOffset } from "../_utils.mts";
-import { _rangeOverflow } from "../../../_/_range_error/_func.mts";
+import {
+  _rangeOutOfBounds,
+  _rangeOverflow,
+} from "../../../_/_range_error/_func.mts";
 import { Byte } from "../../../buffers/byte/mod.mts";
 import { ByteOrder } from "../../../buffers/byte_order.mts";
 import { type ClosedRange, SafeIntegerClosedRange } from "../../range/mod.mts";
 import { Io } from "../../../_internal/io/mod.mts";
-import { RangeException } from "../../../_internal/range_error/mod.mts";
 import { TypeAlias } from "../../../_internal/type_alias/mod.mts";
 
 export interface Uint<T extends _safeint> {
@@ -100,7 +102,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   fromBytes(bytes: TypeAlias.Bytes, byteOrder?: ByteOrder): T {
     _assertNonSharedUint8Array(bytes, "Input");
     if (bytes.length !== this.#byteLength) {
-      throw RangeException.lengthUnexpected("input", this.#byteLength);
+      throw _rangeOutOfBounds(this.#byteLength, "The length of input");
     }
 
     const resolvedByteOrder = Io.resolveByteOrder(byteOrder);

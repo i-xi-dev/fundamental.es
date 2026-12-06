@@ -22,6 +22,7 @@ import { _isUint8 } from "../../numerics/_/_type/_uint8.mts";
 import { _NumericException } from "../../numerics/_internal/error/mod.mts";
 import {
   _rangeInvalid,
+  _rangeOutOfBounds,
   _rangeOverflow,
   _rangeUnderflow,
 } from "../../_/_range_error/_func.mts";
@@ -33,7 +34,7 @@ import { ByteOrder } from "../byte_order.mts";
 import { Digest } from "../bytes_digest/mod.mts";
 import { EncoderOptions as TextEncoderOptions } from "../../textuals/text_encoding/encoder_options.mts";
 import { Percent } from "../bytes_encoding/percent/mod.mts";
-import { RangeException } from "../../_internal/range_error/mod.mts";
+import { RangeException as __RangeException } from "../../_internal/range_error/mod.mts";
 import { SafeInteger } from "../../numerics/safe_int/mod.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { Uint, Uint16, Uint32, Uint8 } from "../../numerics/int_x/uint/mod.mts";
@@ -660,9 +661,14 @@ export class ByteSequence {
     }
 
     if (_isNumber(test) && _isSafeInteger(test)) {
-      if (test < 0) {
+      const isUnderflow = test < 0;
+      const isOverflow = test > this.#loadedCount;
+
+      if ((isUnderflow || isOverflow) && (this.#loadedCount === 0)) {
+        throw _rangeOutOfBounds(0, "Insertion position");
+      } else if (isUnderflow === true) {
         throw _rangeUnderflow(0, "Insertion position");
-      } else if (test > this.#loadedCount) {
+      } else if (isOverflow === true) {
         throw _rangeOverflow(this.#loadedCount, "Insertion position");
       }
       // 整数かつ #loadedCount 未満はok
@@ -699,7 +705,7 @@ export class ByteSequence {
 
     if (this.#buffer.resizable !== true) {
       if (needed === true) {
-        throw RangeException.of("`ArrayBuffer` cannot be resized");
+        throw __RangeException.of("`ArrayBuffer` cannot be resized");
       }
     }
 
@@ -708,7 +714,7 @@ export class ByteSequence {
       const optSize = this.#loadedCount + _DEFAULT_EXTENT; //XXX 適切なサイズは？
 
       if (minSize > this.#buffer.maxByteLength) {
-        throw RangeException.of("Exceeds the resize limit for `ArrayBuffer`");
+        throw __RangeException.of("Exceeds the resize limit for `ArrayBuffer`");
       } else if (optSize > this.#buffer.maxByteLength) {
         this.#buffer.resize(minSize);
       } else {

@@ -13,7 +13,6 @@ import {
 } from "../../_/_range_error/_func.mts";
 import { _TextualException as __TextualException } from "../_internal/error/mod.mts";
 import { Radix as __Radix } from "../../numerics/radix.mts";
-import { RangeException as __RangeException } from "../../_internal/range_error/mod.mts";
 import { TypeAlias as __TypeAlias } from "../../_internal/type_alias/mod.mts";
 import _Char from "../_char/_enum.mts";
 
