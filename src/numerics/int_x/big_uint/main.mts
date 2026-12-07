@@ -10,7 +10,7 @@ import {
   _assertSafeInteger,
   _isSafeInteger,
 } from "../../_/_type_ext/_safe_int.mts";
-import { _clampBigInt } from "../../_internal/common.mts";
+import { _clampBigInteger } from "../../_big_int/_func.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _normalizeOffset } from "../_utils.mts";
 import {
@@ -194,9 +194,8 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
   }
 
   saturateFrom(value: bigint): T {
-    _assertBigInteger(value, "Input");
-
-    return _clampBigInt<T>(value, this.#range.min, this.#range.max);
+    // _assertBigInteger(value, "Input"); _clampBigIntegerで実施
+    return _clampBigInteger<T>(value, this.#range.min, this.#range.max);
   }
 }
 

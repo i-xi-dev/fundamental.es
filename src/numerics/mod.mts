@@ -10,6 +10,9 @@ export {
 
 export { _isNonNegative as isNonNegative } from "./_/_.mts";
 
+import { _clampBigInteger } from "./_big_int/_func.mts";
+export const BigInteger = { clamp: _clampBigInteger };
+
 import { _clampFinite, _normalizeFinite } from "./_finite/_func.mts";
 export const Finite = { clamp: _clampFinite, normalize: _normalizeFinite };
 
@@ -43,7 +46,6 @@ export {
   Uint7,
   Uint8,
 } from "./int_x/mod.mts";
-export { BigInteger } from "./big_int/mod.mts";
 export {
   BigIntegerClosedRange,
   type ClosedRange,
