@@ -8,6 +8,8 @@ export {
   _isSafeInteger as isSafeInteger,
 } from "./_/_type_ext/_safe_int.mts";
 
+export { _isNonNegative as isNonNegative } from "./_/_.mts";
+
 import { _clampFinite, _normalizeFinite } from "./_finite/_func.mts";
 export const Finite = { clamp: _clampFinite, normalize: _normalizeFinite };
 
@@ -28,7 +30,6 @@ export const SafeInteger = {
 
 //TODO
 
-export { _isNonNegative as isNonNegative } from "./_internal/common.mts";
 export {
   type BigUint,
   BigUint128,
