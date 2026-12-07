@@ -13,6 +13,19 @@ export const Finite = { clamp: _clampFinite, normalize: _normalizeFinite };
 
 export { _RoundingMode as RoundingMode } from "./_/_type/_rounding_mode.mts";
 
+import {
+  _assertNonNegativeSafeInteger,
+  _isNonNegativeSafeInteger,
+} from "./_/_type_ext/_non_negative_safe_int.mts";
+import { _isEvenSafeInteger } from "./_/_type_ext/_even_safe_int.mts";
+import { _roundToSafeInt } from "./_safe_int/_func.mts";
+export const SafeInteger = {
+  assertNonNegative: _assertNonNegativeSafeInteger,
+  isEven: _isEvenSafeInteger,
+  isNonNegative: _isNonNegativeSafeInteger,
+  round: _roundToSafeInt,
+};
+
 //TODO
 
 export { _isNonNegative as isNonNegative } from "./_internal/common.mts";
@@ -36,5 +49,4 @@ export {
   SafeIntegerClosedRange,
 } from "./range/mod.mts";
 export { Radix } from "./radix.mts";
-export { SafeInteger } from "./safe_int/mod.mts";
 export { SafeIntegerArray } from "./array/mod.mts";

@@ -1,4 +1,4 @@
-import { _isString } from "../../../_/_type/_string.mts";
+import { _assertString, _isString } from "../../../_/_type/_string.mts";
 
 export function _isNonEmptyString(test: string): boolean {
   return _isString(test) && (test.length > 0);
@@ -11,7 +11,9 @@ function _mustBeNonEmptyString(target: string): RangeError {
 }
 
 export function _assertNonEmptyString(test: string, label: string): void {
-  if (_isNonEmptyString(test) !== true) {
+  _assertString(test, label);
+
+  if ((test.length > 0) !== true) {
     throw _mustBeNonEmptyString(label);
   }
 }

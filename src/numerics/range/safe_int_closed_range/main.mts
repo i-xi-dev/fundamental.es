@@ -8,7 +8,6 @@ import { _ClosedRangeBase } from "../_closed_range_base.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _isNumber } from "../../../_/_type/_number.mts";
 import { _normalizeFinite } from "../../_finite/_func.mts";
-import { _NumericException } from "../../_internal/error/mod.mts";
 import { ClosedRange } from "../closed_range.mts";
 
 class _SafeIntClosedRangeImpl<T extends _safeint = _safeint>

@@ -3,6 +3,10 @@ import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
 import { _assertArrayBuffer } from "../../_/_type/_array_buffer.mts";
 import { _assertAsyncIterable } from "../../_/_type/_async_iterable.mts";
 import { _assertIterable } from "../../_/_type/_iterable.mts";
+import {
+  _assertNonNegativeSafeInteger,
+  _isNonNegativeSafeInteger,
+} from "../../numerics/_/_type_ext/_non_negative_safe_int.mts";
 import { _assertNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";
 import {
   _assertSafeInteger,
@@ -19,7 +23,6 @@ import {
 import { _isNullOrUndefined } from "../../_/_.mts";
 import { _isNumber } from "../../_/_type/_number.mts";
 import { _isUint8 } from "../../numerics/_/_type/_uint8.mts";
-import { _NumericException } from "../../numerics/_internal/error/mod.mts";
 import {
   _rangeInvalid,
   _rangeOutOfBounds,
@@ -35,7 +38,6 @@ import { Digest } from "../bytes_digest/mod.mts";
 import { EncoderOptions as TextEncoderOptions } from "../../textuals/text_encoding/encoder_options.mts";
 import { Percent } from "../bytes_encoding/percent/mod.mts";
 import { RangeException as __RangeException } from "../../_internal/range_error/mod.mts";
-import { SafeInteger } from "../../numerics/safe_int/mod.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { Uint, Uint16, Uint32, Uint8 } from "../../numerics/int_x/uint/mod.mts";
 
@@ -94,7 +96,7 @@ function _normalizeResizer(
 ): { resizable: boolean; maxByteLength?: _safeint } {
   // capacityは型チェック済み前提
 
-  if (_isNumber(maxCapacity) && SafeInteger.isNonNegative(maxCapacity)) {
+  if (_isNumber(maxCapacity) && _isNonNegativeSafeInteger(maxCapacity)) {
     return {
       resizable: true,
       maxByteLength: (maxCapacity >= capacity) ? maxCapacity : capacity,
@@ -144,11 +146,9 @@ export class ByteSequence {
   }
 
   static create(capacity: _safeint, maxCapacity?: _safeint): ByteSequence {
-    _assertSafeInteger(capacity, "Capacity");
-    SafeInteger.assertNonNegative(capacity, "Capacity");
+    _assertNonNegativeSafeInteger(capacity, "Capacity");
     if (_isNullOrUndefined(maxCapacity) !== true) {
-      _assertSafeInteger(maxCapacity, "Max-capacity");
-      SafeInteger.assertNonNegative(maxCapacity, "Max-capacity");
+      _assertNonNegativeSafeInteger(maxCapacity, "Max-capacity");
     }
 
     const { resizable, maxByteLength } = _normalizeResizer(
@@ -423,8 +423,7 @@ export class ByteSequence {
 
   fillZeros(byteLength: _safeint, options?: _LoadOptions_2): this {
     this.#assertAccessible();
-    _assertSafeInteger(byteLength, "Input");
-    SafeInteger.assertNonNegative(byteLength, "Input");
+    _assertNonNegativeSafeInteger(byteLength, "Input");
     this.#assertOffsetInRangeOrNull(options?.insertAt);
 
     return this.loadFromArrayBuffer(new ArrayBuffer(byteLength), options);
@@ -432,8 +431,7 @@ export class ByteSequence {
 
   fillRandom(byteLength: _safeint, options?: _LoadOptions_2): this {
     this.#assertAccessible();
-    _assertSafeInteger(byteLength, "Input");
-    SafeInteger.assertNonNegative(byteLength, "Input");
+    _assertNonNegativeSafeInteger(byteLength, "Input");
     this.#assertOffsetInRangeOrNull(options?.insertAt);
 
     return this.loadFromArrayBuffer(_randomBytes(byteLength), options);
@@ -636,7 +634,7 @@ export class ByteSequence {
     //   : this.#bytes.buffer.transfer(options?.byteLength);
     // return buffer; //XXX-$105 v8のバグ resizableなArrayBufferのUint8ArrayでのtoHex()に失敗
     const length = (_isNumber(options?.byteLength) &&
-        SafeInteger.isNonNegative(options.byteLength))
+        _isNonNegativeSafeInteger(options.byteLength))
       ? Math.min(options.byteLength, this.#loadedCount)
       : this.#loadedCount; //TODO options.byteLengthがloadedCountより大きい場合
     return this.#buffer.transferToFixedLength(length);
@@ -746,7 +744,7 @@ function _create(
   options?: _FromOptions,
 ): ByteSequence {
   return (_isNumber(options?.maxCapacity) &&
-      SafeInteger.isNonNegative(options.maxCapacity))
+      _isNonNegativeSafeInteger(options.maxCapacity))
     ? ByteSequence.create(capacity, Math.max(capacity, options.maxCapacity))
     : ByteSequence.create(capacity);
 }
@@ -758,8 +756,7 @@ export namespace ByteSequence {
     byteLength: _safeint,
     options?: _FromOptions,
   ) {
-    _assertSafeInteger(byteLength, "Input");
-    SafeInteger.assertNonNegative(byteLength, "Input");
+    _assertNonNegativeSafeInteger(byteLength, "Input");
     return _create(byteLength, options).fillZeros(byteLength);
   }
 
@@ -767,8 +764,7 @@ export namespace ByteSequence {
     byteLength: _safeint,
     options?: _FromOptions,
   ) {
-    _assertSafeInteger(byteLength, "Input");
-    SafeInteger.assertNonNegative(byteLength, "Input");
+    _assertNonNegativeSafeInteger(byteLength, "Input");
     return _create(byteLength, options).fillRandom(byteLength);
   }
 

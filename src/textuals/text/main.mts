@@ -60,9 +60,10 @@ type _char16s = IterableIterator<_char16, void, void>;
 //XXX fromChar16AsyncIterable
 
 export function toChar16Iterable(text: string, options?: Options): _char16s {
-  _assertString(text, "Input");
   if (options?.allowMalformed !== true) {
     _assertWellFormedString(text, "Input");
+  } else {
+    _assertString(text, "Input");
   }
 
   return (function* (s: string) {
@@ -79,9 +80,10 @@ export function toUint16Iterable(
   text: string,
   options?: Options,
 ): IterableIterator<_uint16, void, void> {
-  _assertString(text, "Input");
   if (options?.allowMalformed !== true) {
     _assertWellFormedString(text, "Input");
+  } else {
+    _assertString(text, "Input");
   }
 
   // return toChar16s(text).map((c) => c.codePointAt(0) as _codepoint); //XXX Iterator#map()がまだ使えない
@@ -100,9 +102,10 @@ type _char32s = IterableIterator<_char32, void, void>;
 //XXX fromChar32AsyncIterable
 
 export function toChar32Iterable(text: string, options?: Options): _char32s {
-  _assertString(text, "Input");
   if (options?.allowMalformed !== true) {
     _assertWellFormedString(text, "Input");
+  } else {
+    _assertString(text, "Input");
   }
 
   return text[Symbol.iterator]();
@@ -120,9 +123,10 @@ export function toCodePointIterable(
   text: string,
   options?: Options,
 ): IterableIterator<_codepoint, void, void> {
-  _assertString(text, "Input");
   if (options?.allowMalformed !== true) {
     _assertWellFormedString(text, "Input");
+  } else {
+    _assertString(text, "Input");
   }
 
   // return toChar32s(text).map((c) => c.codePointAt(0) as _codepoint);
@@ -136,18 +140,20 @@ export function toCodePointIterable(
 //TODO toGraphemeIterable
 
 export function char16CountOf(text: string, options?: Options): _safeint {
-  _assertString(text, "Input");
   if (options?.allowMalformed !== true) {
     _assertWellFormedString(text, "Input");
+  } else {
+    _assertString(text, "Input");
   }
 
   return text.length;
 }
 
 export function char32CountOf(text: string, options?: Options): _safeint {
-  _assertString(text, "Input");
   if (options?.allowMalformed !== true) {
     _assertWellFormedString(text, "Input");
+  } else {
+    _assertString(text, "Input");
   }
 
   return [...text].length;

@@ -41,9 +41,10 @@ export function _utf8Encode(
   text: string,
   options?: _EncoderOptions,
 ): Uint8Array<ArrayBuffer> {
-  _assertString(text, "Input");
   if (options?.allowMalformed !== true) {
     _assertWellFormedString(text, "Input");
+  } else {
+    _assertString(text, "Input");
   }
 
   return _getEncoder().encode(text);

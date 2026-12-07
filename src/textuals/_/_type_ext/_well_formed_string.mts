@@ -1,4 +1,4 @@
-import { _isString } from "../../../_/_type/_string.mts";
+import { _assertString, _isString } from "../../../_/_type/_string.mts";
 
 export function _isWellFormedString(test: string): boolean {
   return _isString(test) && test.isWellFormed();
@@ -9,7 +9,9 @@ function _mustBeWellFormedString(target: string): RangeError {
 }
 
 export function _assertWellFormedString(test: string, label: string): void {
-  if (_isWellFormedString(test) !== true) {
+  _assertString(test, label);
+
+  if (test.isWellFormed() !== true) {
     throw _mustBeWellFormedString(label);
   }
 }
