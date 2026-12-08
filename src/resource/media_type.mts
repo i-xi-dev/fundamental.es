@@ -1,3 +1,5 @@
+import { _isArray } from "../collections/_array/_array.mts";
+import { _isString } from "../_/_type/_string.mts";
 import { _typeMismatch } from "../_/_type_error/_func..mts";
 import { HttpUtils, StringUtils } from "../_common/mod.mts";
 import { Text } from "../textuals/mod.mts";
@@ -655,7 +657,7 @@ export class MediaType {
    */
   equals(other: MediaType, options?: _CompareOptions): boolean { // TODO string
     if (other instanceof MediaType) {
-      if (options && Array.isArray(options.caseInsensitiveParameters)) {
+      if (options && _isArray(options.caseInsensitiveParameters, _isString)) {
         const thisParams = [...this.parameters()].map(
           ([paramName, paramValue]) => {
             return [

@@ -6,6 +6,7 @@ import {
   _isNonSurrogateCodePoint,
 } from "../_/_type_ext/_non_surrogate_code_point.mts";
 import { _assertUint8Array } from "../../_/_type/_uint8_array.mts";
+import { _isArray } from "../../collections/_array/_array.mts";
 import { _isUint16 } from "../../numerics/_/_type_ext/_uint16.mts";
 import {
   _rangeOverflow,
@@ -63,7 +64,7 @@ export function _char32FromUint16s(
     /* [_uint16] | [_uint16, _uint16] */
     Array<_uint16>,
 ): _char32 {
-  if (Array.isArray(charCodes) && charCodes.every((c) => _isUint16(c))) {
+  if (_isArray(charCodes) && charCodes.every((c) => _isUint16(c))) {
     if (charCodes.length <= 0) {
       throw _rangeUnderflow(1, "The length of input");
     } else if (charCodes.length > 2) {

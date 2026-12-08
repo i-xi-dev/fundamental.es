@@ -53,4 +53,3 @@ export {
   type ClosedRange,
   SafeIntegerClosedRange,
 } from "./range/mod.mts";
-export { SafeIntegerArray } from "./array/mod.mts";

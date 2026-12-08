@@ -8,6 +8,8 @@ import {
   _char8ToByte,
 } from "../../../textuals/_char8/func.mts";
 import { _Error } from "../../../_common/mod.mts";
+import { _isArray } from "../../../collections/_array/_array.mts";
+import { _isNumber } from "../../../_/_type/_number.mts";
 import { _isUint8 } from "../../../numerics/_/_type/_uint8.mts";
 import { Byte } from "../../byte/mod.mts";
 import { Text } from "../../../textuals/mod.mts";
@@ -32,7 +34,7 @@ export namespace _PercentOptions {
   ): Required<_PercentOptions> {
     const set: Set<_uint8> = new Set();
 
-    if (Array.isArray(options?.encodeSet) === true) {
+    if (_isArray(options?.encodeSet, _isNumber) === true) { //XXX ここで_isUint8で良いのでは
       for (const b of options.encodeSet) {
         if (_isUint8(b) === true) {
           set.add(b);

@@ -1,9 +1,10 @@
 import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
+import { _isArray } from "../../collections/_array/_array.mts";
 import { _isArrayBuffer } from "../../_/_type/_array_buffer.mts";
 import { _isNonSharedUint8Array } from "../../_/_type/_non_shared_uint8_array.mts";
 import { _isSharedArrayBuffer } from "../../_/_type/_shared_array_buffer.mts";
-import { Type } from "../../type/mod.mts";
+import { _isUint8 } from "../../numerics/_/_type/_uint8.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { Uint16 } from "../../numerics/int_x/uint/mod.mts";
 
@@ -30,7 +31,7 @@ export function _comparableToBytes(
     if (_isSharedArrayBuffer(input.buffer) === true) {
       return Uint8Array.from(new Uint8Array(input.buffer));
     }
-  } else if (Type.isArrayOfUint8(input) === true) {
+  } else if (_isArray(input, _isUint8) === true) {
     return input;
   }
   return null;

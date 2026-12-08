@@ -20,6 +20,7 @@ import {
   _Comparable,
   _randomBytes,
 } from "./../_internal/common.mts";
+import { _isArray } from "../../collections/_array/_array.mts";
 import { _isNullOrUndefined } from "../../_/_.mts";
 import { _isNumber } from "../../_/_type/_number.mts";
 import { _isUint8 } from "../../numerics/_/_type/_uint8.mts";
@@ -795,7 +796,7 @@ export namespace ByteSequence {
     src: Array</* _uint8 */ _safeint>,
     options?: _FromOptions,
   ): ByteSequence {
-    if (Array.isArray(src) && src.every((i) => _isUint8(i))) {
+    if (_isArray(src, _isUint8) === true) {
       return _create(src.length, options).loadFromUint8Iterable(src);
     }
 
