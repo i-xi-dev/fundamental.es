@@ -1,6 +1,6 @@
 import type { _finite } from "../numerics/_/_type_ext/_def/_defs.mts";
 import { _assertFinite } from "../numerics/_/_type_ext/_finite.mts";
-import { Radix } from "../numerics/mod.mts";
+import { _Radix } from "../numerics/_/_type/_radix.mts";
 import { Text } from "../textuals/mod.mts";
 import _Char from "../textuals/_char/_enum.mts";
 
@@ -58,11 +58,11 @@ function _degreesToDmsString(
   const normalizedDegrees = _normalizeDegrees(degrees);
 
   const dInt = Math.trunc(normalizedDegrees);
-  const dStr = dInt.toString(Radix.DECIMAL);
+  const dStr = dInt.toString(_Radix.DECIMAL);
 
   const msNum = (normalizedDegrees - dInt) * 60;
   const mInt = Math.trunc(msNum);
-  const mStr = mInt.toString(Radix.DECIMAL).padStart(2, _Char.DIGIT_ZERO);
+  const mStr = mInt.toString(_Radix.DECIMAL).padStart(2, _Char.DIGIT_ZERO);
 
   const sNum = (msNum - mInt) * 60;
   const sInt = Math.trunc(sNum);

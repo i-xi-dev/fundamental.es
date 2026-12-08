@@ -1,29 +1,29 @@
 import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import { _assertUint8 } from "../../numerics/_/_type/_uint8.mts";
-import { Radix } from "../../numerics/radix.mts";
+import { _Radix } from "../../numerics/_/_type/_radix.mts";
 
 /** Bits per byte */
 export const BITS = 8;
 
 // export type ToStringOptions = {
-//   radix?: Radix;
+//   radix?: _Radix;
 //   upperCase?: boolean;
 //   minLength?: _safeint;
 // };
 
 // const _minPaddedLength = {
-//   [Radix.BINARY]: 8,
-//   [Radix.OCTAL]: 3,
-//   [Radix.DECIMAL]: 3,
-//   [Radix.HEXADECIMAL]: 2,
-// } as const satisfies Record<Radix, _safeint>;
+//   [_Radix.BINARY]: 8,
+//   [_Radix.OCTAL]: 3,
+//   [_Radix.DECIMAL]: 3,
+//   [_Radix.HEXADECIMAL]: 2,
+// } as const satisfies Record<_Radix, _safeint>;
 
 // function _resolveToStringOptions(
 //   options?: ToStringOptions,
 // ): Required<ToStringOptions> {
-//   const radix = Object.values(Radix).includes(options?.radix as Radix)
+//   const radix = Object.values(_Radix).includes(options?.radix as _Radix)
 //     ? options!.radix!
-//     : Radix.HEXADECIMAL;
+//     : _Radix.HEXADECIMAL;
 //   const upperCase = options?.upperCase === true;
 //   let minLength = (_isNumber(options?.minLength) &&
 //       SafeInteger.isNonNegative(options.minLength))
@@ -44,19 +44,19 @@ export function toString(byte: _safeint): string {
   // }
   // return str.padStart(resolvedOptions.minLength, Char8.DIGIT_ZERO);
 
-  return byte.toString(Radix.HEXADECIMAL).padStart(
+  return byte.toString(_Radix.HEXADECIMAL).padStart(
     2,
     "0", /*TODO  Char8.DIGIT_ZERO */
   );
 }
 
-// function _isFormatMatch(radix: Radix, test: string): boolean {
+// function _isFormatMatch(radix: _Radix, test: string): boolean {
 //   switch (radix) {
-//     case Radix.BINARY:
+//     case _Radix.BINARY:
 //       return /^[01]+$/.test(test);
-//     case Radix.OCTAL:
+//     case _Radix.OCTAL:
 //       return /^[0-7]+$/.test(test);
-//     case Radix.DECIMAL:
+//     case _Radix.DECIMAL:
 //       return /^[0-9]+$/.test(test);
 //     default:
 //       return /^[0-9A-Fa-f]+$/.test(test);

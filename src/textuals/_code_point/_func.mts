@@ -4,18 +4,18 @@ import type { _uint16 } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import { _assertCodePoint, _isCodePoint } from "../_/_type_ext/_code_point.mts";
 import { _inNumericRange } from "../../_/_.mts";
 import { _isUint16 } from "../../numerics/_/_type_ext/_uint16.mts";
+import { _Radix } from "../../numerics/_/_type/_radix.mts";
 import {
   _rangeOverflow,
   _rangeUnderflow,
 } from "../../_/_range_error/_func.mts";
 import { _TextualException as __TextualException } from "../_internal/error/mod.mts";
-import { Radix as __Radix } from "../../numerics/radix.mts";
 import { TypeAlias as __TypeAlias } from "../../_internal/type_alias/mod.mts";
 import _Char from "../_char/_enum.mts";
 
 export function _codePointToString(codePoint: _codepoint): string {
   _assertCodePoint(codePoint, "Input");
-  const hex = codePoint.toString(__Radix.HEXADECIMAL);
+  const hex = codePoint.toString(_Radix.HEXADECIMAL);
   return `U+${hex.toUpperCase().padStart(4, _Char.DIGIT_ZERO)}`;
 }
 

@@ -16,6 +16,8 @@ export const BigInteger = { clamp: _clampBigInteger };
 import { _clampFinite, _normalizeFinite } from "./_finite/_func.mts";
 export const Finite = { clamp: _clampFinite, normalize: _normalizeFinite };
 
+export { _Radix as Radix } from "./_/_type/_radix.mts";
+
 export { _RoundingMode as RoundingMode } from "./_/_type/_rounding_mode.mts";
 
 import {
@@ -51,5 +53,4 @@ export {
   type ClosedRange,
   SafeIntegerClosedRange,
 } from "./range/mod.mts";
-export { Radix } from "./radix.mts";
 export { SafeIntegerArray } from "./array/mod.mts";
