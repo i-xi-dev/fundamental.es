@@ -1,4 +1,4 @@
-import { _isArray } from "../collections/_array/_array.mts";
+import { _isArray } from "../collections/_type/_array.mts";
 import { _isString } from "../_/_type/_string.mts";
 import { _typeMismatch } from "../_/_type_error/_func..mts";
 import { HttpUtils, StringUtils } from "../_common/mod.mts";

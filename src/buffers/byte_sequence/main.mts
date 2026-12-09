@@ -20,7 +20,7 @@ import {
   _Comparable,
   _randomBytes,
 } from "./../_internal/common.mts";
-import { _isArray } from "../../collections/_array/_array.mts";
+import { _isArray } from "../../collections/_type/_array.mts";
 import { _isNullOrUndefined } from "../../_/_.mts";
 import { _isNumber } from "../../_/_type/_number.mts";
 import { _isUint8 } from "../../numerics/_/_type/_uint8.mts";

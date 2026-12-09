@@ -8,7 +8,7 @@ import {
   _char8ToByte,
 } from "../../../textuals/_char8/func.mts";
 import { _Error } from "../../../_common/mod.mts";
-import { _isArray } from "../../../collections/_array/_array.mts";
+import { _isArray } from "../../../collections/_type/_array.mts";
 import { _isNumber } from "../../../_/_type/_number.mts";
 import { _isUint8 } from "../../../numerics/_/_type/_uint8.mts";
 import { Byte } from "../../byte/mod.mts";

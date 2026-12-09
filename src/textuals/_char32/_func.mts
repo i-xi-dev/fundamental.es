@@ -6,7 +6,7 @@ import {
   _isNonSurrogateCodePoint,
 } from "../_/_type_ext/_non_surrogate_code_point.mts";
 import { _assertUint8Array } from "../../_/_type/_uint8_array.mts";
-import { _isArray } from "../../collections/_array/_array.mts";
+import { _isArray } from "../../collections/_type/_array.mts";
 import { _isUint16 } from "../../numerics/_/_type_ext/_uint16.mts";
 import {
   _rangeOverflow,
