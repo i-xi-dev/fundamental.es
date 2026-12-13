@@ -25,12 +25,12 @@ import {
   _isNonNegativeSafeInteger,
 } from "./_/_type_ext/_non_negative_safe_int.mts";
 import { _isEvenSafeInteger } from "./_/_type_ext/_even_safe_int.mts";
-import { _roundToSafeInt } from "./_safe_int/_func.mts";
+import { _roundToSafeInteger } from "./_safe_int/_func.mts";
 export const SafeInteger = {
   assertNonNegative: _assertNonNegativeSafeInteger,
   isEven: _isEvenSafeInteger,
   isNonNegative: _isNonNegativeSafeInteger,
-  round: _roundToSafeInt,
+  round: _roundToSafeInteger,
 };
 
 //TODO

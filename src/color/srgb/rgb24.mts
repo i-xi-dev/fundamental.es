@@ -5,7 +5,7 @@ import { _isSafeInteger } from "../../numerics/_/_type_ext/_safe_int.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _SRgbRgb } from "./_rgb.mts";
 import { _RoundingMode } from "../../numerics/_/_type/_rounding_mode.mts";
-import { _roundToSafeInt } from "../../numerics/_safe_int/_func.mts";
+import { _roundToSafeInteger } from "../../numerics/_safe_int/_func.mts";
 import { _typeMismatch } from "../../_/_type_error/_func..mts";
 import { Uint8 } from "../../numerics/mod.mts";
 
@@ -45,15 +45,15 @@ export namespace _Rgb24 {
     const normalized = _SRgbRgb.normalize(rgb);
 
     return {
-      r: _roundToSafeInt(
+      r: _roundToSafeInteger(
         normalized.r * Uint8.MAX_VALUE,
         _RoundingMode.HALF_CEIL,
       ),
-      g: _roundToSafeInt(
+      g: _roundToSafeInteger(
         normalized.g * Uint8.MAX_VALUE,
         _RoundingMode.HALF_CEIL,
       ),
-      b: _roundToSafeInt(
+      b: _roundToSafeInteger(
         normalized.b * Uint8.MAX_VALUE,
         _RoundingMode.HALF_CEIL,
       ),

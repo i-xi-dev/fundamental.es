@@ -1,9 +1,9 @@
 import type { _numeric } from "../_/_type_ext/_def/_defs.mts";
 
-export interface _Range<
+export interface __Range<
   BaseT extends _numeric,
   T extends BaseT = BaseT,
 > {
   contains(test: BaseT): /* test is T */ boolean;
-  //XXX overlaps(test: _Range<BaseT, BaseT>): boolean;
+  //XXX overlaps(test: __Range<BaseT, BaseT>): boolean;
 }

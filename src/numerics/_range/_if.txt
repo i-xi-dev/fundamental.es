@@ -1,0 +1,3 @@
+//XXX
+// minが有限、maxが無限のrange
+// minが無限、maxが有限のrange
