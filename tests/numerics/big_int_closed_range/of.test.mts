@@ -3,8 +3,8 @@ import { Numerics } from "../../../src/mod.mts";
 
 Deno.test("Numerics.BigIntegerClosedRange.of()", () => {
   const r1 = Numerics.BigIntegerClosedRange.of(1n, 4n);
-  assertStrictEquals(r1.min, 1n);
-  assertStrictEquals(r1.max, 4n);
+  assertStrictEquals(r1.minValue, 1n);
+  assertStrictEquals(r1.maxValue, 4n);
 });
 
 Deno.test("Numerics.BigIntegerClosedRange.of() - error", () => {
@@ -13,7 +13,7 @@ Deno.test("Numerics.BigIntegerClosedRange.of() - error", () => {
       Numerics.BigIntegerClosedRange.of(1 as unknown as bigint, 4n);
     },
     TypeError,
-    "Input must be a `bigint`",
+    "Lower bound of range must be a `bigint`",
   );
 
   assertThrows(
@@ -21,7 +21,7 @@ Deno.test("Numerics.BigIntegerClosedRange.of() - error", () => {
       Numerics.BigIntegerClosedRange.of(1n, 4 as unknown as bigint);
     },
     TypeError,
-    "Input must be a `bigint`",
+    "Upper bound of range must be a `bigint`",
   );
 
   assertThrows(

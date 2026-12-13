@@ -3,8 +3,8 @@ import { Numerics } from "../../../src/mod.mts";
 
 Deno.test("Numerics.SafeIntegerClosedRange.of()", () => {
   const r1 = Numerics.SafeIntegerClosedRange.of(1, 4);
-  assertStrictEquals(r1.min, 1);
-  assertStrictEquals(r1.max, 4);
+  assertStrictEquals(r1.minValue, 1);
+  assertStrictEquals(r1.maxValue, 4);
 });
 
 Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
@@ -13,7 +13,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1n as unknown as number, 4);
     },
     TypeError,
-    "Lower bound must be a safe-integer of type `number`",
+    "Lower bound of range must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -21,7 +21,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, 4n as unknown as number);
     },
     TypeError,
-    "Upper bound must be a safe-integer of type `number`",
+    "Upper bound of range must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -29,7 +29,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, Number.NaN);
     },
     TypeError,
-    "Upper bound must be a safe-integer of type `number`",
+    "Upper bound of range must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -37,7 +37,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, Number.POSITIVE_INFINITY);
     },
     TypeError,
-    "Upper bound must be a safe-integer of type `number`",
+    "Upper bound of range must be a safe-integer of type `number`",
   );
 
   assertThrows(
@@ -45,7 +45,7 @@ Deno.test("Numerics.SafeIntegerClosedRange.of() - error", () => {
       Numerics.SafeIntegerClosedRange.of(1, 1.5);
     },
     TypeError,
-    "Upper bound must be a safe-integer of type `number`",
+    "Upper bound of range must be a safe-integer of type `number`",
   );
 
   assertThrows(

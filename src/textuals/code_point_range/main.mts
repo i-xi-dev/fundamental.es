@@ -2,13 +2,10 @@ import type { _codeplane } from "../_/_type/_def/_code_plane.mts";
 import type { _codepoint } from "../_/_type_ext/_def/_defs.mts";
 import { _assertCodePlane } from "../_/_type/_code_plane.mts";
 import { _assertCodePoint } from "../_/_type_ext/_code_point.mts";
+import { _SafeIntegerClosedRange } from "../../numerics/_safe_int_closed_range/_cls.mts";
 // import { _BLOCK_RANGE } from "../code_block/_range.mts";
-import {
-  type ClosedRange,
-  SafeIntegerClosedRange,
-} from "../../numerics/mod.mts";
 
-export type CodePointRange = ClosedRange<_codepoint>;
+export type CodePointRange = _SafeIntegerClosedRange<_codepoint>;
 
 function _rangeOfCodePlane(
   planeNumber: _codeplane,
@@ -21,7 +18,7 @@ function _rangeOfCodePlane(
 export namespace CodePointRange {
   export function fromCodePlane(planeNumber: _codeplane): CodePointRange {
     _assertCodePlane(planeNumber, "Input");
-    return SafeIntegerClosedRange.of(..._rangeOfCodePlane(planeNumber)); //XXX インスタンスは1つで良いのでは
+    return _SafeIntegerClosedRange.of(..._rangeOfCodePlane(planeNumber)); //XXX インスタンスは1つで良いのでは
   }
 
   // export function fromCodeBlock(blockName: string): CodePointRange {
@@ -39,6 +36,6 @@ export namespace CodePointRange {
     _assertCodePoint(max, "Input");
     // assert (min <= max) →SafeIntegerClosedRange.ofでチェックされる
 
-    return SafeIntegerClosedRange.of(min, max);
+    return _SafeIntegerClosedRange.of(min, max);
   }
 }

@@ -21,9 +21,9 @@ import {
   _rangeOutOfBounds,
   _rangeOverflow,
 } from "../../../_/_range_error/_func.mts";
+import { _SafeIntegerClosedRange } from "../../_safe_int_closed_range/_cls.mts";
 import { Byte } from "../../../buffers/byte/mod.mts";
 import { ByteOrder } from "../../../buffers/byte_order.mts";
-import { type ClosedRange, SafeIntegerClosedRange } from "../../range/mod.mts";
 import { Io } from "../../../_internal/io/mod.mts";
 import { TypeAlias } from "../../../_internal/type_alias/mod.mts";
 
@@ -61,7 +61,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   readonly #bitLength: _safeint; // non-negative integer
   readonly #byteLength: _safeint; // non-negative integer
   readonly #size: _safeint;
-  readonly #range: ClosedRange<_safeint, T>;
+  readonly #range: _SafeIntegerClosedRange<T>;
 
   constructor(bitLength: _safeint) {
     if (
@@ -72,7 +72,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
       this.#size = 2 ** bitLength;
       const min = 0 as T;
       const max = (this.#size - 1) as T;
-      this.#range = SafeIntegerClosedRange.of(min, max);
+      this.#range = _SafeIntegerClosedRange.of(min, max);
     } else {
       // コンストラクターは公開しないのでありえない
       throw _Error.Operation.invalid("Unsupported bit length");
@@ -80,11 +80,11 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   }
 
   get MIN_VALUE(): T {
-    return this.#range.min;
+    return this.#range.minValue;
   }
 
   get MAX_VALUE(): T {
-    return this.#range.max;
+    return this.#range.maxValue;
   }
 
   get BIT_LENGTH(): _safeint {
@@ -118,8 +118,8 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
       result += x[i] * (0x100 ** i);
     }
 
-    if (result > this.#range.max) { // #bitLength % 8 === 0のときは発生しない
-      throw _rangeOverflow(this.#range.max, "Input");
+    if (result > this.#range.maxValue) { // #bitLength % 8 === 0のときは発生しない
+      throw _rangeOverflow(this.#range.maxValue, "Input");
     }
     return result as T;
   }
@@ -208,7 +208,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
     if (this.#bitLength < 32) {
       const p1 = value << normalizedOffset;
       const p2 = value >> (this.#bitLength - normalizedOffset);
-      return ((p1 | p2) & this.#range.max) as T;
+      return ((p1 | p2) & this.#range.maxValue) as T;
     }
 
     // ビット演算子はInt32で演算されるので符号を除くと31ビットまでしか演算できない
@@ -216,7 +216,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
     return Number(
       ((bs << BigInt(normalizedOffset)) |
         (bs >> BigInt(this.#bitLength - normalizedOffset))) &
-        BigInt(this.#range.max),
+        BigInt(this.#range.maxValue),
     ) as T;
     //TODO bigint使うと遅い
   }
@@ -238,7 +238,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   saturateFrom(value: _safeint): T {
     _assertSafeInteger(value, "Input");
 
-    return _clampFinite<T>(value, this.#range.min, this.#range.max);
+    return _clampFinite<T>(value, this.#range.minValue, this.#range.maxValue);
   }
 }
 

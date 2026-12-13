@@ -10,6 +10,7 @@ import {
   _assertSafeInteger,
   _isSafeInteger,
 } from "../../_/_type_ext/_safe_int.mts";
+import { _BigIntegerClosedRange } from "../../_big_int_closed_range/_cls.mts";
 import { _clampBigInteger } from "../../_big_int/_func.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _normalizeOffset } from "../_utils.mts";
@@ -17,7 +18,6 @@ import {
   _rangeOutOfBounds,
   _rangeOverflow,
 } from "../../../_/_range_error/_func.mts";
-import { BigIntegerClosedRange, type ClosedRange } from "../../range/mod.mts";
 import { Byte } from "../../../buffers/byte/mod.mts";
 import { ByteOrder } from "../../../buffers/byte_order.mts";
 import { Io } from "../../../_internal/io/mod.mts";
@@ -52,7 +52,7 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
   readonly #bitLength: _safeint; // non-negative integer
   readonly #byteLength: _safeint; // non-negative integer
   readonly #size: bigint;
-  readonly #range: ClosedRange<bigint, T>;
+  readonly #range: _BigIntegerClosedRange<T>;
 
   constructor(bitLength: _safeint) {
     if (_isSafeInteger(bitLength) && (bitLength > 0)) {
@@ -61,7 +61,7 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
       this.#size = 2n ** BigInt(bitLength);
       const min = 0n as T;
       const max = (this.#size - 1n) as T;
-      this.#range = BigIntegerClosedRange.of<T>(min, max);
+      this.#range = _BigIntegerClosedRange.of(min, max);
     } else {
       // コンストラクターは公開しないのでありえない
       throw _Error.Operation.invalid("Unsupported bit length");
@@ -69,11 +69,11 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
   }
 
   get MIN_VALUE(): T {
-    return this.#range.min;
+    return this.#range.minValue;
   }
 
   get MAX_VALUE(): T {
-    return this.#range.max;
+    return this.#range.maxValue;
   }
 
   get BIT_LENGTH(): _safeint {
@@ -105,8 +105,8 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
       result += BigInt(x[i]) * BigInt(0x100 ** i);
     }
 
-    if (result > this.#range.max) { // #bitLength % 8 === 0のときは発生しない
-      throw _rangeOverflow(this.#range.max, "Input");
+    if (result > this.#range.maxValue) { // #bitLength % 8 === 0のときは発生しない
+      throw _rangeOverflow(this.#range.maxValue, "Input");
     }
     return result as T;
   }
@@ -184,7 +184,7 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
     const bigIntOffset = BigInt(normalizedOffset);
     const p1 = value << bigIntOffset;
     const p2 = value >> (BigInt(this.#bitLength) - bigIntOffset);
-    return ((p1 | p2) & this.#range.max) as T;
+    return ((p1 | p2) & this.#range.maxValue) as T;
   }
 
   truncateFrom(value: bigint): T {
@@ -195,7 +195,11 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
 
   saturateFrom(value: bigint): T {
     // _assertBigInteger(value, "Input"); _clampBigIntegerで実施
-    return _clampBigInteger<T>(value, this.#range.min, this.#range.max);
+    return _clampBigInteger<T>(
+      value,
+      this.#range.minValue,
+      this.#range.maxValue,
+    );
   }
 }
 

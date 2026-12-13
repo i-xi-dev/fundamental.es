@@ -1,12 +1,12 @@
 import { assertStrictEquals } from "@std/assert";
 import { Numerics } from "../../../src/mod.mts";
 
-Deno.test("Numerics.ClosedRange<number>.prototype.min", () => {
+Deno.test("Numerics.ClosedRange<number>.prototype.minValue", () => {
   const r1 = Numerics.SafeIntegerClosedRange.of(-1, 0);
-  assertStrictEquals(r1.min, -1);
+  assertStrictEquals(r1.minValue, -1);
 });
 
-Deno.test("Numerics.ClosedRange<number>.prototype.max", () => {
+Deno.test("Numerics.ClosedRange<number>.prototype.maxValue", () => {
   const r1 = Numerics.SafeIntegerClosedRange.of(-1, 0);
-  assertStrictEquals(r1.max, 0);
+  assertStrictEquals(r1.maxValue, 0);
 });
