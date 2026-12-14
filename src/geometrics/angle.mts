@@ -1,6 +1,6 @@
 import type { _finite } from "../numerics/_/_type_ext/_def/_defs.mts";
 import { _assertFinite } from "../numerics/_/_type_ext/_finite.mts";
-import { _Radix } from "../numerics/_/_type/_radix.mts";
+import { _Radix } from "../numerics/_/_enum/_radix.mts";
 import { Text } from "../textuals/mod.mts";
 import _Char from "../textuals/_char/_enum.mts";
 

@@ -2,7 +2,7 @@ import type { _finite, _safeint } from "../_/_type_ext/_def/_defs.mts";
 import { _assertFinite } from "../_/_type_ext/_finite.mts";
 import { _isEvenSafeInteger } from "../_/_type_ext/_even_safe_int.mts";
 import { _normalizeFinite } from "../_finite/_func.mts";
-import { _RoundingMode } from "../_/_type/_rounding_mode.mts";
+import { _RoundingMode } from "../_/_enum/_rounding_mode.mts";
 
 export function _roundToSafeInteger(
   value: _finite,

@@ -18,9 +18,9 @@ export { _BigIntegerRange as BigIntegerRange } from "./_big_int_range/_cls.mts";
 import { _clampFinite, _normalizeFinite } from "./_finite/_func.mts";
 export const Finite = { clamp: _clampFinite, normalize: _normalizeFinite };
 
-export { _Radix as Radix } from "./_/_type/_radix.mts";
+export { _Radix as Radix } from "./_/_enum/_radix.mts";
 
-export { _RoundingMode as RoundingMode } from "./_/_type/_rounding_mode.mts";
+export { _RoundingMode as RoundingMode } from "./_/_enum/_rounding_mode.mts";
 
 import {
   _assertNonNegativeSafeInteger,

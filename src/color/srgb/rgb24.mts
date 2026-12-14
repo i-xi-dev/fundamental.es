@@ -4,7 +4,7 @@ import { _isNumber } from "../../_/_type/_number.mts";
 import { _isSafeInteger } from "../../numerics/_/_type_ext/_safe_int.mts";
 import { _RgbComponents, RgbComponents } from "../rgb_components.mts";
 import { _SRgbRgb } from "./_rgb.mts";
-import { _RoundingMode } from "../../numerics/_/_type/_rounding_mode.mts";
+import { _RoundingMode } from "../../numerics/_/_enum/_rounding_mode.mts";
 import { _roundToSafeInteger } from "../../numerics/_safe_int/_func.mts";
 import { _typeMismatch } from "../../_/_type_error/_func..mts";
 import { Uint8 } from "../../numerics/mod.mts";

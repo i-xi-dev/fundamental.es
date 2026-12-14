@@ -1,5 +1,5 @@
 // https://www.unicode.org/Public/UNIDATA/Blocks.txt 18.0.0
-export default {
+export const _CodeBlock = {
   BASIC_LATIN: "Basic Latin",
   LATIN_1_SUPPLEMENT: "Latin-1 Supplement",
   LATIN_EXTENDED_A: "Latin Extended-A",
@@ -364,3 +364,5 @@ export default {
   SUPPLEMENTARY_PRIVATE_USE_AREA_A: "Supplementary Private Use Area-A",
   SUPPLEMENTARY_PRIVATE_USE_AREA_B: "Supplementary Private Use Area-B",
 } as const;
+
+export type _CodeBlock = typeof _CodeBlock[keyof typeof _CodeBlock];

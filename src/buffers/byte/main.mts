@@ -1,6 +1,6 @@
 import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import { _assertUint8 } from "../../numerics/_/_type/_uint8.mts";
-import { _Radix } from "../../numerics/_/_type/_radix.mts";
+import { _Radix } from "../../numerics/_/_enum/_radix.mts";
 
 /** Bits per byte */
 export const BITS = 8;

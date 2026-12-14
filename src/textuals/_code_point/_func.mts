@@ -5,7 +5,7 @@ import { _assertCodePoint, _isCodePoint } from "../_/_type_ext/_code_point.mts";
 import { _isArray } from "../../collections/_type/_array.mts";
 import { _inNumericRange } from "../../_/_.mts";
 import { _isUint16 } from "../../numerics/_/_type_ext/_uint16.mts";
-import { _Radix } from "../../numerics/_/_type/_radix.mts";
+import { _Radix } from "../../numerics/_/_enum/_radix.mts";
 import {
   _rangeOverflow,
   _rangeUnderflow,
