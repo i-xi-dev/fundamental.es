@@ -21,7 +21,7 @@ import {
   _rangeOutOfBounds,
   _rangeOverflow,
 } from "../../../_/_range_error/_func.mts";
-import { _SafeIntegerClosedRange } from "../../_safe_int_closed_range/_cls.mts";
+import { _SafeIntegerRange } from "../../_safe_int_range/_cls.mts";
 import { Byte } from "../../../buffers/byte/mod.mts";
 import { ByteOrder } from "../../../buffers/byte_order.mts";
 import { Io } from "../../../_internal/io/mod.mts";
@@ -61,7 +61,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   readonly #bitLength: _safeint; // non-negative integer
   readonly #byteLength: _safeint; // non-negative integer
   readonly #size: _safeint;
-  readonly #range: _SafeIntegerClosedRange<T>;
+  readonly #range: _SafeIntegerRange<T>;
 
   constructor(bitLength: _safeint) {
     if (
@@ -72,7 +72,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
       this.#size = 2 ** bitLength;
       const min = 0 as T;
       const max = (this.#size - 1) as T;
-      this.#range = _SafeIntegerClosedRange.of(min, max);
+      this.#range = _SafeIntegerRange.of(min, max);
     } else {
       // コンストラクターは公開しないのでありえない
       throw _Error.Operation.invalid("Unsupported bit length");

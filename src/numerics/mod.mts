@@ -13,7 +13,7 @@ export { _isNonNegative as isNonNegative } from "./_/_.mts";
 import { _clampBigInteger } from "./_big_int/_func.mts";
 export const BigInteger = { clamp: _clampBigInteger };
 
-export { _BigIntegerClosedRange as BigIntegerClosedRange } from "./_big_int_closed_range/_cls.mts";
+export { _BigIntegerRange as BigIntegerRange } from "./_big_int_range/_cls.mts";
 
 import { _clampFinite, _normalizeFinite } from "./_finite/_func.mts";
 export const Finite = { clamp: _clampFinite, normalize: _normalizeFinite };
@@ -35,7 +35,7 @@ export const SafeInteger = {
   round: _roundToSafeInteger,
 };
 
-export { _SafeIntegerClosedRange as SafeIntegerClosedRange } from "./_safe_int_closed_range/_cls.mts";
+export { _SafeIntegerRange as SafeIntegerRange } from "./_safe_int_range/_cls.mts";
 
 //TODO
 

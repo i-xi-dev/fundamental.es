@@ -22,9 +22,9 @@ export type CollectResult = {
   following?: boolean;
 };
 
-export type CodePointRange = [_codepoint] | [_codepoint, _codepoint];
+export type __CodePointRange = [_codepoint] | [_codepoint, _codepoint];
 
-export type CodePointRangeSet = Array<CodePointRange>;
+export type CodePointRangeSet = Array<__CodePointRange>;
 
 //TODO CodePointRangeSet.toPattern()
 

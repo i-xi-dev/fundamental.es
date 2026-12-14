@@ -92,12 +92,13 @@ export const CodePoint = {
   isVariationSelector: _isVariationSelectorCodePoint,
 };
 
+export { _CodePointRange as CodePointRange } from "./_code_point_range/_cls.mts";
+
 // -------------------------------------------------------------------
 
 //TODO
 
 // export { CodeBlock } from "./code_block/mod.mts";
-export { CodePointRange } from "./code_point_range/mod.mts";
 export { Encoding } from "./text_encoding/mod.mts";
 export { Text } from "./text/mod.mts";
 

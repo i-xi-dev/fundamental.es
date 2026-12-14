@@ -21,7 +21,7 @@ Deno.test("Textuals.CodePointRange.of()", () => {
       CodePointRange.of(-1, 0x10FFFF);
     },
     TypeError,
-    "Input must be a Unicode code point of type `number`",
+    "Lower bound of range must be a Unicode code point of type `number`",
   );
 
   assertThrows(
@@ -29,7 +29,7 @@ Deno.test("Textuals.CodePointRange.of()", () => {
       CodePointRange.of(0, 0x110000 as 0);
     },
     TypeError,
-    "Input must be a Unicode code point of type `number`",
+    "Upper bound of range must be a Unicode code point of type `number`",
   );
 
   assertThrows(

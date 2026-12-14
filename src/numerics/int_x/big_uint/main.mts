@@ -10,7 +10,7 @@ import {
   _assertSafeInteger,
   _isSafeInteger,
 } from "../../_/_type_ext/_safe_int.mts";
-import { _BigIntegerClosedRange } from "../../_big_int_closed_range/_cls.mts";
+import { _BigIntegerRange } from "../../_big_int_range/_cls.mts";
 import { _clampBigInteger } from "../../_big_int/_func.mts";
 import { _Error } from "../../../_common/mod.mts";
 import { _normalizeOffset } from "../_utils.mts";
@@ -52,7 +52,7 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
   readonly #bitLength: _safeint; // non-negative integer
   readonly #byteLength: _safeint; // non-negative integer
   readonly #size: bigint;
-  readonly #range: _BigIntegerClosedRange<T>;
+  readonly #range: _BigIntegerRange<T>;
 
   constructor(bitLength: _safeint) {
     if (_isSafeInteger(bitLength) && (bitLength > 0)) {
@@ -61,7 +61,7 @@ class _BigUintImpl<T extends bigint> implements BigUint<T> {
       this.#size = 2n ** BigInt(bitLength);
       const min = 0n as T;
       const max = (this.#size - 1n) as T;
-      this.#range = _BigIntegerClosedRange.of(min, max);
+      this.#range = _BigIntegerRange.of(min, max);
     } else {
       // コンストラクターは公開しないのでありえない
       throw _Error.Operation.invalid("Unsupported bit length");

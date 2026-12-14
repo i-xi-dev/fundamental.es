@@ -6,19 +6,19 @@ import {
 import { _ClosedRangeBase } from "../_closed_range_base/_cls.mts";
 import { _rangeOverflow } from "../../_/_range_error/_func.mts";
 
-export class _SafeIntegerClosedRange<T extends _safeint>
+export class _SafeIntegerRange<T extends _safeint>
   extends _ClosedRangeBase<T, _safeint> {
   static of<T extends _safeint>(
     minValue: T,
     maxValue: T,
-  ): _SafeIntegerClosedRange<T> {
+  ): _SafeIntegerRange<T> {
     _assertSafeInteger(minValue, "Lower bound of range");
     _assertSafeInteger(maxValue, "Upper bound of range");
     if ((maxValue - minValue + 1) > Number.MAX_SAFE_INTEGER) {
       throw _rangeOverflow(Number.MAX_SAFE_INTEGER, "Size of range");
     }
 
-    return new _SafeIntegerClosedRange(minValue, maxValue);
+    return new _SafeIntegerRange(minValue, maxValue);
   }
 
   override get size(): _safeint {
