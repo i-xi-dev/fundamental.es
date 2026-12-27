@@ -3,8 +3,8 @@ import { Numerics } from "../../../src/mod.mts";
 
 Deno.test("Numerics.BigIntegerRange.of()", () => {
   const r1 = Numerics.BigIntegerRange.of(1n, 4n);
-  assertStrictEquals(r1.minValue, 1n);
-  assertStrictEquals(r1.maxValue, 4n);
+  assertStrictEquals(r1[0], 1n);
+  assertStrictEquals(r1[1], 4n);
 });
 
 Deno.test("Numerics.BigIntegerRange.of() - error", () => {

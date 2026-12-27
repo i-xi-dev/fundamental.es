@@ -92,7 +92,19 @@ export const CodePoint = {
   isVariationSelector: _isVariationSelectorCodePoint,
 };
 
-export { _CodePointRange as CodePointRange } from "./_code_point_range/_cls.mts";
+import * as _codePointRange from "./_code_point_range/_func.mts";
+import * as _safeIntegerRange from "../numerics/_safe_int_range/_func.mts";
+export namespace CodePointRange {
+  export const of = _codePointRange._codePointRangeOf;
+  export const contains = _safeIntegerRange._safeIntegerRangeContains;
+  export const equals = _safeIntegerRange._safeIntegerRangeEquals;
+  export const sizeOf = _safeIntegerRange._sizeOfSafeIntegerRange;
+  export const toArray = _safeIntegerRange._safeIntegerRangeToArray;
+  export const toIterator = _safeIntegerRange._safeIntegerRangeToIterator;
+  export const toSet = _safeIntegerRange._safeIntegerRangeToSet;
+  export const fromCodeBlock = _codePointRange._codePointRangeFromCodeBlock;
+  export const fromCodePlane = _codePointRange._codePointRangeFromCodePlane;
+}
 
 // -------------------------------------------------------------------
 

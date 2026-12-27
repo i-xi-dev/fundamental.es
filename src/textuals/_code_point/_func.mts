@@ -10,8 +10,8 @@ import {
   _rangeOverflow,
   _rangeUnderflow,
 } from "../../_/_range_error/_func.mts";
-import { _TextualException as __TextualException } from "../_internal/error/mod.mts";
-import { TypeAlias as __TypeAlias } from "../../_internal/type_alias/mod.mts";
+import { _TextualException as _x_TextualException } from "../_internal/error/mod.mts";
+import { TypeAlias as _x_TypeAlias } from "../../_internal/type_alias/mod.mts";
 import _Char from "../_char/_enum.mts";
 
 export function _codePointToString(codePoint: _codepoint): string {
@@ -123,9 +123,9 @@ export function _codePointFromUint16s(
         0x10000;
     }
 
-    throw __TextualException.mustBeSurrogatePair("input");
+    throw _x_TextualException.mustBeSurrogatePair("input");
   } else {
-    throw __TypeAlias.Exception.mustBeArrayOfUintN(16, "Input");
+    throw _x_TypeAlias.Exception.mustBeArrayOfUintN(16, "Input");
   }
 }
 

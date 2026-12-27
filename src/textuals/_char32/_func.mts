@@ -13,9 +13,9 @@ import {
   _rangeUnderflow,
 } from "../../_/_range_error/_func.mts";
 import { _utf8Decode, _utf8Encode } from "../_utf_8/_func.mts";
-import { RangeException as __RangeException } from "../../_internal/range_error/mod.mts";
-import { _TextualException as __TextualException } from "../_internal/error/mod.mts";
-import { TypeAlias as __TypeAlias } from "../../_internal/type_alias/mod.mts";
+import { RangeException as _x_RangeException } from "../../_internal/range_error/mod.mts";
+import { _TextualException as _x_TextualException } from "../_internal/error/mod.mts";
+import { TypeAlias as _x_TypeAlias } from "../../_internal/type_alias/mod.mts";
 
 // 孤立サロゲートを許容しない
 
@@ -36,18 +36,18 @@ export function _char32FromBytes(bytes: Uint8Array<ArrayBufferLike>): _char32 {
     try {
       t = _utf8Decode(bytes, { fallback: "exception", noRemoveBom: true });
     } catch {
-      throw __RangeException.of(
+      throw _x_RangeException.of(
         "Input must be a valid UTF-8 encoded byte sequence",
       );
     }
     if (_isChar32(t) === true) {
       return t;
     }
-    throw __RangeException.of(
+    throw _x_RangeException.of(
       "Input must be a valid UTF-8 encoded byte sequence representing a well-formed single character",
     );
   }
-  throw __RangeException.of(
+  throw _x_RangeException.of(
     "Input must be a byte sequence consisting of 1 to 4 bytes",
   );
 }
@@ -74,7 +74,7 @@ export function _char32FromUint16s(
     if (charCodes.length === 1) {
       const [charCode] = charCodes;
       if (_isNonSurrogateCodePoint(charCode) === false) {
-        throw __RangeException.of("Input must not be a lone surrogate");
+        throw _x_RangeException.of("Input must not be a lone surrogate");
       }
       return String.fromCharCode(charCode);
     }
@@ -83,9 +83,9 @@ export function _char32FromUint16s(
     if (_isChar32(result) === true) {
       return result;
     }
-    throw __TextualException.mustBeSurrogatePair("input");
+    throw _x_TextualException.mustBeSurrogatePair("input");
   } else {
-    throw __TypeAlias.Exception.mustBeArrayOfUintN(16, "Input");
+    throw _x_TypeAlias.Exception.mustBeArrayOfUintN(16, "Input");
   }
 }
 

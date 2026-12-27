@@ -5,16 +5,16 @@ const { CodePointRange } = Textuals;
 
 Deno.test("Textuals.CodePointRange.of()", () => {
   const p0 = CodePointRange.of(0, 0x10FFFF);
-  assertStrictEquals(p0.minValue, 0);
-  assertStrictEquals(p0.maxValue, 0x10FFFF);
+  assertStrictEquals(p0[0], 0);
+  assertStrictEquals(p0[1], 0x10FFFF);
 
   const p1 = CodePointRange.of(3, 5);
-  assertStrictEquals(p1.minValue, 3);
-  assertStrictEquals(p1.maxValue, 5);
+  assertStrictEquals(p1[0], 3);
+  assertStrictEquals(p1[1], 5);
 
   const p2 = CodePointRange.of(7, 7);
-  assertStrictEquals(p2.minValue, 7);
-  assertStrictEquals(p2.maxValue, 7);
+  assertStrictEquals(p2[0], 7);
+  assertStrictEquals(p2[1], 7);
 
   assertThrows(
     () => {

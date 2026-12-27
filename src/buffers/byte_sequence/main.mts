@@ -38,7 +38,7 @@ import { ByteOrder } from "../byte_order.mts";
 import { Digest } from "../bytes_digest/mod.mts";
 import { EncoderOptions as TextEncoderOptions } from "../../textuals/text_encoding/encoder_options.mts";
 import { Percent } from "../bytes_encoding/percent/mod.mts";
-import { RangeException as __RangeException } from "../../_internal/range_error/mod.mts";
+import { RangeException as _x_RangeException } from "../../_internal/range_error/mod.mts";
 import { TypeAlias } from "../../_internal/type_alias/mod.mts";
 import { Uint, Uint16, Uint32, Uint8 } from "../../numerics/int_x/uint/mod.mts";
 
@@ -704,7 +704,7 @@ export class ByteSequence {
 
     if (this.#buffer.resizable !== true) {
       if (needed === true) {
-        throw __RangeException.of("`ArrayBuffer` cannot be resized");
+        throw _x_RangeException.of("`ArrayBuffer` cannot be resized");
       }
     }
 
@@ -713,7 +713,9 @@ export class ByteSequence {
       const optSize = this.#loadedCount + _DEFAULT_EXTENT; //XXX 適切なサイズは？
 
       if (minSize > this.#buffer.maxByteLength) {
-        throw __RangeException.of("Exceeds the resize limit for `ArrayBuffer`");
+        throw _x_RangeException.of(
+          "Exceeds the resize limit for `ArrayBuffer`",
+        );
       } else if (optSize > this.#buffer.maxByteLength) {
         this.#buffer.resize(minSize);
       } else {

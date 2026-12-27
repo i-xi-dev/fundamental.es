@@ -5,8 +5,8 @@ const { CodePointRange } = Textuals;
 
 Deno.test("Textuals.CodePointRange.fromCodeBlock()", () => {
   const p0 = CodePointRange.fromCodeBlock("Basic Latin");
-  assertStrictEquals(p0.minValue, 0);
-  assertStrictEquals(p0.maxValue, 0x7F);
+  assertStrictEquals(p0[0], 0);
+  assertStrictEquals(p0[1], 0x7F);
 
   assertThrows(
     () => {

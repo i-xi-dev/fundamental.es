@@ -21,11 +21,15 @@ import {
   _rangeOutOfBounds,
   _rangeOverflow,
 } from "../../../_/_range_error/_func.mts";
-import { _SafeIntegerRange } from "../../_safe_int_range/_cls.mts";
 import { Byte } from "../../../buffers/byte/mod.mts";
 import { ByteOrder } from "../../../buffers/byte_order.mts";
 import { Io } from "../../../_internal/io/mod.mts";
 import { TypeAlias } from "../../../_internal/type_alias/mod.mts";
+import { _SafeIntegerRange } from "../../_/_type/_closed_range/_safe_int_range.mts";
+import {
+  _safeIntegerRangeContains,
+  _safeIntegerRangeOf,
+} from "../../_safe_int_range/_func.mts";
 
 export interface Uint<T extends _safeint> {
   get MIN_VALUE(): T;
@@ -72,7 +76,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
       this.#size = 2 ** bitLength;
       const min = 0 as T;
       const max = (this.#size - 1) as T;
-      this.#range = _SafeIntegerRange.of(min, max);
+      this.#range = _safeIntegerRangeOf(min, max);
     } else {
       // コンストラクターは公開しないのでありえない
       throw _Error.Operation.invalid("Unsupported bit length");
@@ -80,11 +84,11 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   }
 
   get MIN_VALUE(): T {
-    return this.#range.minValue;
+    return this.#range[0];
   }
 
   get MAX_VALUE(): T {
-    return this.#range.maxValue;
+    return this.#range[1];
   }
 
   get BIT_LENGTH(): _safeint {
@@ -118,14 +122,14 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
       result += x[i] * (0x100 ** i);
     }
 
-    if (result > this.#range.maxValue) { // #bitLength % 8 === 0のときは発生しない
-      throw _rangeOverflow(this.#range.maxValue, "Input");
+    if (result > this.#range[1]) { // #bitLength % 8 === 0のときは発生しない
+      throw _rangeOverflow(this.#range[1], "Input");
     }
     return result as T;
   }
 
   toBytes(uint: _safeint, byteOrder?: ByteOrder): TypeAlias.Bytes {
-    if (this.#range.contains(uint) !== true) {
+    if (_safeIntegerRangeContains(this.#range, uint) !== true) {
       throw _mustBeUintN(this.#bitLength, "Input");
     }
 
@@ -152,7 +156,10 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
     b: _safeint,
     f: (fa: _safeint, fb: _safeint) => T,
   ): T {
-    if ((this.#range.contains(a) && this.#range.contains(b)) !== true) {
+    if (
+      (_safeIntegerRangeContains(this.#range, a) &&
+        _safeIntegerRangeContains(this.#range, b)) !== true
+    ) {
       throw _mustBeUintN(this.#bitLength, "Input");
     }
 
@@ -195,7 +202,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   }
 
   rotateLeft(value: _safeint, offset: _safeint): T {
-    if (this.#range.contains(value) !== true) {
+    if (_safeIntegerRangeContains(this.#range, value) !== true) {
       throw _mustBeUintN(this.#bitLength, "Input");
     }
     _assertSafeInteger(offset, "Offset");
@@ -208,7 +215,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
     if (this.#bitLength < 32) {
       const p1 = value << normalizedOffset;
       const p2 = value >> (this.#bitLength - normalizedOffset);
-      return ((p1 | p2) & this.#range.maxValue) as T;
+      return ((p1 | p2) & this.#range[1]) as T;
     }
 
     // ビット演算子はInt32で演算されるので符号を除くと31ビットまでしか演算できない
@@ -216,7 +223,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
     return Number(
       ((bs << BigInt(normalizedOffset)) |
         (bs >> BigInt(this.#bitLength - normalizedOffset))) &
-        BigInt(this.#range.maxValue),
+        BigInt(this.#range[1]),
     ) as T;
     //TODO bigint使うと遅い
   }
@@ -224,7 +231,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   truncateFrom(value: _safeint): T {
     _assertSafeInteger(value, "Input");
 
-    if (this.#range.contains(value)) {
+    if (_safeIntegerRangeContains(this.#range, value)) {
       return value as T;
     }
 
@@ -238,7 +245,7 @@ class _UintImpl<T extends _safeint> implements Uint<T> {
   saturateFrom(value: _safeint): T {
     _assertSafeInteger(value, "Input");
 
-    return _clampFinite<T>(value, this.#range.minValue, this.#range.maxValue);
+    return _clampFinite<T>(value, this.#range[0], this.#range[1]);
   }
 }
 

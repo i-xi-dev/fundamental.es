@@ -3,8 +3,8 @@ import { Numerics } from "../../../src/mod.mts";
 
 Deno.test("Numerics.SafeIntegerRange.of()", () => {
   const r1 = Numerics.SafeIntegerRange.of(1, 4);
-  assertStrictEquals(r1.minValue, 1);
-  assertStrictEquals(r1.maxValue, 4);
+  assertStrictEquals(r1[0], 1);
+  assertStrictEquals(r1[1], 4);
 });
 
 Deno.test("Numerics.SafeIntegerRange.of() - error", () => {
