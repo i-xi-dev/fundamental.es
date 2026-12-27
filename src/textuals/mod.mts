@@ -2,6 +2,8 @@ export type { _char7 as char7 } from "./_/_type/_char_n/_char7.mts";
 export type { _char8 as char8 } from "./_/_type/_char_n/_char8.mts";
 export type { _codeplane as codeplane } from "./_/_type/_code_plane/_code_plane.mts";
 
+export { _CodeBlock } from "./_/_enum/_code_block.mts";
+
 export {
   _assertChar7 as assertChar7,
   _isChar7 as isChar7,
