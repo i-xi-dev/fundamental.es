@@ -1,5 +1,5 @@
 import type { _safeint } from "../../numerics/_/_type_ext/_def/_defs.mts";
-import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
+import type { _uint8 } from "../../numerics/_/_type/_uint_n/_uint8.mts";
 import { _assertArrayBuffer } from "../../_/_type/_array_buffer.mts";
 import { _assertAsyncIterable } from "../../_/_type/_async_iterable.mts";
 import { _assertIterable } from "../../_/_type/_iterable.mts";

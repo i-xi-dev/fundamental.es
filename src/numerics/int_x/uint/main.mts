@@ -5,9 +5,9 @@ import type {
   _uint32,
   _uint48,
 } from "../../_/_type_ext/_def/_defs.mts";
-import type { _uint6 } from "../../_/_type/_def/_uint6.mts";
-import type { _uint7 } from "../../_/_type/_def/_uint7.mts";
-import type { _uint8 } from "../../_/_type/_def/_uint8.mts";
+import type { _uint6 } from "../../_/_type/_uint_n/_uint6.mts";
+import type { _uint7 } from "../../_/_type/_uint_n/_uint7.mts";
+import type { _uint8 } from "../../_/_type/_uint_n/_uint8.mts";
 import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import {
   _assertSafeInteger,

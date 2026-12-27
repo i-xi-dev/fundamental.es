@@ -1,4 +1,4 @@
-import type { _codeplane } from "./_def/_code_plane.mts";
+import type { _codeplane } from "./_code_plane/_code_plane.mts";
 import { _inNumericRange } from "../../../_/_.mts";
 import { _typeMismatch } from "../../../_/_type_error/_func..mts";
 

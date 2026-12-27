@@ -1,6 +1,6 @@
-export type { _char7 as char7 } from "./_/_type/_def/_char7.mts";
-export type { _char8 as char8 } from "./_/_type/_def/_char8.mts";
-export type { _codeplane as codeplane } from "./_/_type/_def/_code_plane.mts";
+export type { _char7 as char7 } from "./_/_type/_char_n/_char7.mts";
+export type { _char8 as char8 } from "./_/_type/_char_n/_char8.mts";
+export type { _codeplane as codeplane } from "./_/_type/_code_plane/_code_plane.mts";
 
 export {
   _assertChar7 as assertChar7,
@@ -93,15 +93,15 @@ export const CodePoint = {
 };
 
 import * as _codePointRange from "./_code_point_range/_func.mts";
-import * as _safeIntegerRange from "../numerics/_safe_int_range/_func.mts";
+// import * as _safeIntegerRange from "../numerics/_safe_int_range/_func.mts";
 export namespace CodePointRange {
   export const of = _codePointRange._codePointRangeOf;
-  export const contains = _safeIntegerRange._safeIntegerRangeContains;
-  export const equals = _safeIntegerRange._safeIntegerRangeEquals;
-  export const sizeOf = _safeIntegerRange._sizeOfSafeIntegerRange;
-  export const toArray = _safeIntegerRange._safeIntegerRangeToArray;
-  export const toIterator = _safeIntegerRange._safeIntegerRangeToIterator;
-  export const toSet = _safeIntegerRange._safeIntegerRangeToSet;
+  // export const contains = _safeIntegerRange._safeIntegerRangeContains;
+  // export const equals = _safeIntegerRange._safeIntegerRangeEquals;
+  // export const sizeOf = _safeIntegerRange._sizeOfSafeIntegerRange;
+  // export const toArray = _safeIntegerRange._safeIntegerRangeToArray;
+  // export const toIterator = _safeIntegerRange._safeIntegerRangeToIterator;
+  // export const toSet = _safeIntegerRange._safeIntegerRangeToSet;
   export const fromCodeBlock = _codePointRange._codePointRangeFromCodeBlock;
   export const fromCodePlane = _codePointRange._codePointRangeFromCodePlane;
 }

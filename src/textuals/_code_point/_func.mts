@@ -1,4 +1,4 @@
-import type { _codeplane } from "../_/_type/_def/_code_plane.mts";
+import type { _codeplane } from "../_/_type/_code_plane/_code_plane.mts";
 import type { _codepoint } from "../_/_type_ext/_def/_defs.mts";
 import type { _uint16 } from "../../numerics/_/_type_ext/_def/_defs.mts";
 import { _assertCodePoint, _isCodePoint } from "../_/_type_ext/_code_point.mts";

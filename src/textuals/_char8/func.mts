@@ -1,5 +1,5 @@
-import type { _char8 } from "../_/_type/_def/_char8.mts";
-import type { _uint8 } from "../../numerics/_/_type/_def/_uint8.mts";
+import type { _char8 } from "../_/_type/_char_n/_char8.mts";
+import type { _uint8 } from "../../numerics/_/_type/_uint_n/_uint8.mts";
 import { _assertChar8 } from "../_/_type/_char8.mts";
 import { _assertUint8 } from "../../numerics/_/_type/_uint8.mts";
 

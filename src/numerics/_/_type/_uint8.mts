@@ -1,4 +1,4 @@
-import type { _uint8 } from "./_def/_uint8.mts";
+import type { _uint8 } from "./_uint_n/_uint8.mts";
 import { _inNumericRange } from "../../../_/_.mts";
 import { _mustBeUintN } from "./_uint_n.mts";
 

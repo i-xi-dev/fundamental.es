@@ -1,5 +1,5 @@
-import type { _char8 } from "../../../textuals/_/_type/_def/_char8.mts";
-import type { _uint8 } from "../../../numerics/_/_type/_def/_uint8.mts";
+import type { _char8 } from "../../../textuals/_/_type/_char_n/_char8.mts";
+import type { _uint8 } from "../../../numerics/_/_type/_uint_n/_uint8.mts";
 import type { TypeAlias } from "../../../_internal/type_alias/mod.mts";
 import { _assertNonSharedUint8Array } from "../../../_/_type/_non_shared_uint8_array.mts";
 import { _assertString } from "../../../_/_type/_string.mts";

@@ -1,5 +1,5 @@
 import type { _CodeBlock } from "../_/_enum/_code_block.mts";
-import type { _codeplane } from "../_/_type/_def/_code_plane.mts";
+import type { _codeplane } from "../_/_type/_code_plane/_code_plane.mts";
 import type { _codepoint } from "../_/_type_ext/_def/_defs.mts";
 import type { _SafeIntegerRange } from "../../numerics/_/_type/_closed_range/_safe_int_range.mts";
 import { _assertCodeBlock } from "../_/_type/_code_block.mts";
